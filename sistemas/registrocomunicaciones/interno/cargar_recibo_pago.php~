@@ -1,0 +1,395 @@
+﻿<?php 
+
+if (isset($_GET['cedula'])){
+
+$codemp=$_GET['cedula']; 
+//$codemp=13728932; 
+}
+if(isset ($_REQUEST["buscar"])=="Enviar"){
+$codemp=$_REQUEST['codemp']; }
+?> 
+ 
+ <style type="text/css">
+<!--
+@import url("../../css/table-utils.css");
+@import url("../../css/main.css");
+.Estilo1 {font-size: 10px}
+.Estilo2 {font-size: 14px}
+body {
+	background-image: url(../images/fondo_login.png);
+	background-repeat: repeat-x;
+}
+
+-->
+ </style>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />  
+ <form id="form1" name="form1" method="post" action="cargar_recibo_pago.php">
+  <p align="center">&nbsp;</p>
+  
+  
+  <table width="790" border="1" align="center" bgcolor="#FFFFFF">
+    <tr>
+      <td width="260"><div align="right" class="Estilo10"><span class="tablaformulario">FECHA DEL RECIBO::</span> </div></td>
+      <td width="500"><span class="tablaformulario">
+        <label>
+        <select name="bus" id="bus">
+<option value="15/12/2013">15/12/2013</option>
+<option value="30/11/2013">30/11/2013</option>
+<option value="26/11/2013">20/11/2013</option>
+<option value="25/11/2013">16/11/2013</option>
+<option value="15/11/2013">15/11/2013</option>
+<option value="31/10/2013">31/10/2013</option>
+<option value="15/10/2013">15/10/2013</option>
+<option value="30/09/2013">30/09/2013</option>
+<option value="15/09/2013">15/09/2013</option>
+<option value="31/08/2013">31/08/2013</option>
+<option value="15/08/2013">15/08/2013</option>
+<option value="31/07/2013">31/07/2013</option>
+<option value="15/07/2013">15/07/2013</option>
+<option value="30/06/2013">30/06/2013</option>
+<option value="31/05/2013">31/05/2013</option>
+<option value="15/05/2013">15/05/2013</option>
+<option value="30/04/2013">30/04/2013</option>
+<option value="15/04/2013">15/04/2013</option>
+<option value="31/03/2013">31/03/2013</option>
+<option value="15/03/2013">15/03/2013</option>
+<option value="28/02/2013">28/02/2013</option>
+<option value="15/02/2013">15/02/2013</option>
+<option value="31/01/2013">31/01/2013</option>
+<option value="15/01/2013">15/01/2013</option>
+<option value="31/12/2012">31/12/2012</option>
+<option value="15/12/2012">15/12/2012</option>
+<option value="30/11/2012">30/11/2012</option>
+<option value="16/11/2012">16/11/2012</option>
+<option value="15/11/2012">15/11/2012</option>
+<option value="31/10/2012">31/10/2012</option>
+<option value="15/10/2012">15/10/2012</option>
+<option value="30/09/2012">30/09/2012</option>
+<option value="15/09/2012">15/09/2012</option>
+<option value="31/08/2012">31/08/2012</option>
+<option value="15/08/2012">15/08/2012</option>
+<option value="31/07/2012">31/07/2012</option>
+<option value="15/07/2012">15/07/2012</option>
+<option value="30/06/2012">30/06/2012</option>
+<option value="15/06/2012">15/06/2012</option>
+        <option value="31/05/2012">31/05/2012</option>
+        <option value="15/05/2012">15/05/2012</option>
+        <option value="30/04/2012">30/04/2012</option>
+        <option value="15/04/2012">15/04/2012</option>
+        <option value="31/03/2012">31/03/2012</option>
+        <option value="15/03/2012">15/03/2012</option>
+        <option value="29/02/2012">29/02/2012</option>
+        <option value="15/02/2012">15/02/2012</option>
+        <option value="31/01/2012">31/01/2012</option>
+          <option value="15/01/2012">15/01/2012</option>
+          <option value="31/12/2011">31/12/2011</option>
+          <option value="15/12/2011">15/12/2011</option>
+          <option value="20/11/2011">02/12/2011</option>
+          <option value="30/11/2011">30/11/2011</option>
+          <option value="15/11/2011">15/11/2011</option>
+          <option value="17/11/2011">09/11/2011</option>
+          <option value="31/10/2011">31/10/2011</option>
+          <option value="15/10/2011">15/10/2011</option>
+          <option value="30/09/2011">30/09/2011</option>
+	      <option value="15/09/2011">15/09/2011</option>
+	      <option value="31/08/2011">31/08/2011</option>
+          <option value="15/08/2011">15/08/2011</option>
+	      <option value="31/07/2011">31/07/2011</option>
+          <option value="15/07/2011">15/07/2011</option>
+          <option value="30/06/2011">30/06/2011</option>
+          <option value="15/06/2011">15/06/2011</option>
+        </select>
+        </label>
+        <input name="buscar" type="submit" id="buscar" value="Enviar" />
+        
+        <input name="codemp" type="hidden" id="codemp" value="<?php echo $codemp; ?>" />
+      </span></td>
+    </tr>
+  </table>
+  
+  
+</form>
+
+<?php 
+//require("conexion/dbo.php");
+require("conexion/dbms.php");
+require("../../lib/convertfecha.php");
+
+if(isset ($_REQUEST["buscar"])=="Enviar"){
+$busq=($_REQUEST['bus']);
+$cedula=$_REQUEST['codemp'];
+//$cedula=13728932;
+$fe=fentrada($busq);
+$fe2=date(Y."-".m."-".d); 
+
+ //INSTANCIA DE LA CLASE QUE SE CONECTA CON SIGA EN ORACLE
+//$r=new conect();
+//INSTANCIA DE LA CLASE QUE SE CONECTA CON MYSQL
+$in= new Connexion();
+//**********************
+//$src="select * from recibo_cargado where codemp='".$cedula."' and fecnom='".$fe."'";
+ 
+//$msrc=$in->select($src);
+	   //DEVUELVO EL N DE REGISTROS DE LA TABLA
+//$t=mysql_num_rows($msrc);
+$srp="select * from recibo_pago where cedemp='".$cedula."' and fecnom='".$fe."' order by asided"; 
+$msrc=$in->select($srp);
+$msrp=$in->select($srp);
+$t=mysql_num_rows($msrc);
+if($t>0){
+
+//$srp="select * from recibo_pago where cedemp='".$cedula."' and fecnom='".$fe."' order by asided"; 
+//$msrp=$in->select($srp);
+$rmsrp=mysql_fetch_array($msrp);
+$codemp=$rmsrp[0];
+$nomemp=$rmsrp[1];
+$nomnom=$rmsrp[11];
+$nomcar=$rmsrp[4];
+$codniv=$rmsrp[13];
+$desniv=$rmsrp[14];
+$fecnomdes=$rmsrp["fecnomdes"];
+ $nomban=$rmsrp["nomban"];
+ ?>
+ 
+
+<?php
+//} else {
+
+
+//QUERY PARA EL RESULTADO DE LA TBLA NPHISCON
+ /*$query9="SELECT   C.CEDEMP,  C.NOMEMP,  A.CODCON, A.CODCAR, B.NOMCAR, A.NOMCON,         
+DECODE(D.OPECON,'A',NVL(A.MONTO,0),0) ASIGNA, 
+DECODE(D.OPECON,'D',NVL(A.MONTO,0),0) DEDUC,
+D.OPECON ASIDED, f.codcat, F.NOMCAT, H.nomnom, A.MONTO SALDO, A.CODNIV, G.desniv, A.CODNOM NOMINA2,A.ESPECIAL,A.FECNOM,A.FECNOMDES,L.NOMBAN
+FROM sima022.NPHISCON A, sima022.NPCARGOS B, sima022.NPHOJINT C, sima022.NPDEFCPT D,sima022.NPCATPRE F, sima022.NPESTORG G,sima022.NPNOMINA H, sima022.NPBANCOS L
+WHERE
+A.FECNOM=TO_DATE('".$busq."', 'DD/MM/YYYY') AND
+RTRIM(F.CODCAT)=RTRIM(A.CODCAT) AND
+C.CODEMP=A.CODEMP AND
+B.CODCAR=A.CODCAR AND
+H.CODNOM=A.CODNOM AND
+C.CODBAN=L.CODBAN (+) AND
+A.CODNIV=G.CODNIV (+) AND
+A.CODEMP =RPAD('".$cedula."',16,' ') AND
+A.CODCON=D.CODCON AND
+D.IMPCPT = 'S' AND D.OPECON<>'P'
+ORDER BY A.CODNIV,A.CODNOM,F.NOMCAT, A.CODEMP,A.CODCON";*/
+
+ //*********************************************
+/*$w2=$r->devol($query9);
+$w1=$r->devol($query9);*/
+//************************
+ //$numreg=odbc_fetch_object($w2);
+// $numreg=odbc_fetch_row($w2);
+// $numregenc=$numreg->CEDEMP;
+
+//if($cedula==$numregenc){
+
+ 	/*if($numreg > 0){
+	 while($fila=odbc_fetch_object($w1)){
+	  
+	 $q="INSERT INTO recibo_pago VALUES('".$fila->CEDEMP."','".$fila->NOMEMP."','".$fila->CODCON."','".$fila->CODCAR."','".$fila->NOMCAR."','".$fila->NOMCON."','".$fila->ASIGNA."','".$fila->DEDUC."','".$fila->ASIDED."','".$fila->CODCAT."','".$fila->NOMCAT."','".$fila->NOMNOM."','".$fila->SALDO."','".$fila->CODNIV."','".$fila->DESNIV."','".$fila->NOMINA2."','".$fila->ESPECIAL."','".$fila->FECNOM."','".$fila->FECNOMDES."','".$fila->NOMBAN."')";
+	     //echo "quu:\n ".$q."<br>";
+		 $m1=$in->agregar($q);*/
+		
+//******************************************************************************************
+	/*     
+	   } 
+$saldo="SELECT E.FECHISPRE, E.DESHISPRE, E.CODEMP, E.MONPRE * (-1) DESCUENTO, E.SALDO, M.CODCON 
+FROM sima022.NPHISPRE E, sima022.NPTIPPRE M
+WHERE E.CODEMP =RPAD('".$cedula."',16,' ') AND E.FECHISPRE=TO_DATE('".$busq."', 'DD/MM/YYYY') AND E.CODTIPPRE=M.CODTIPPRE";
+
+ $wquerysaldo=$r->devol($saldo);
+ //$nwquerysaldo=odbc_num_rows($wquerysaldo);	   
+ while($fila2=odbc_fetch_object($wquerysaldo)){
+	  
+$qwquerysaldo="INSERT INTO recibo_acumulado VALUES('".$fila2->FECHISPRE."','".$fila2->DESHISPRE."','".$fila2->CODEMP."','".$fila2->DESCUENTO."','".$fila2->SALDO."', '".$fila2->CODCON."')";
+	    
+		 $mwquerysaldo=$in->agregar($qwquerysaldo);		
+  
+	   }  
+	   
+
+$qa="INSERT INTO recibo_cargado VALUES('".$cedula."','".$fe."','".$fe2."')";
+ $mqa=$in->agregar($qa);
+ 
+
+
+
+	  
+$srp="select * from recibo_pago where cedemp='".$cedula."' and fecnom='".$fe."'"; 
+$msrp=$in->select($srp);
+$rmsrp=mysql_fetch_array($msrp);
+$codemp=$rmsrp[0];
+$nomemp=$rmsrp[1];
+$nomnom=$rmsrp[11];
+$nomcar=$rmsrp[4];
+$codniv=$rmsrp[13];
+$desniv=$rmsrp[14];	 
+$fecnomdes=$rmsrp["fecnomdes"];
+ $nomban=$rmsrp["nomban"];
+} else{*/
+?> 
+
+     
+	<table id="" border="0" cellpadding="2" cellspacing="2" width="100%"> 
+    <thead> 
+        <tr> 
+            <th colspan="9" class="titulo_planilla"> 
+                 RECIBO DE PAGO</th> 
+      </tr> 
+    </thead> 
+    <tr class="tablaformulario"> 
+        <th width="7%"><div align="left">N&oacute;mina</div></th> 
+      <th colspan="2"><div align="left"><?php echo $nomnom; ?></div>        </th> 
+        <th width="17%"><div align="right">Desde</div></th> 
+        <td width="9%"><div align="left"><?php echo fsalida2($fecnomdes); ?></span></td>
+      <th width="8%"><div align="right">Hasta</div></th>
+      <td width="20%"><div align="left"><?php echo fsalida2($fe); ?></span></td> 
+    </tr> 
+    <tr class="tablaformulario"> 
+        <th colspan="2"><div align="left">Cedula Identidad</div></th> 
+        <th colspan="5"><div align="left">Nombre del Trabajador</div></th> 
+    </tr> 
+    <tr class="tablaformulario"> 
+        <th colspan="2"><div align="left"><?php echo $codemp; ?></div></th> 
+        <th colspan="5"><div align="left"><?php echo utf8_encode($nomemp); ?></div></th> 
+    </tr>
+ 
+    <tr class="tablaformulario"> 
+        <th colspan="2"><div align="left">Cargo</div></th> 
+        <td width="30%">&nbsp;</td> 
+      <th colspan="3"><div align="left">Unidad de Adscripci&oacute;n</div></th>
+    </tr> 
+    <tr class="tablaformulario"> 
+        <th colspan="3"><div align="left"><?php echo utf8_encode($nomcar); ?></div></th> 
+        <th colspan="3"><div align="left"><?php echo $codniv; ?></div></th>
+    </tr>
+    <tr class="tablaformulario"> 
+        <th colspan="2"><div align="left">Centro de Pago</div></th> 
+        <td>&nbsp;</td> 
+        <th colspan="3"><div align="left"><?php echo utf8_encode($desniv); ?></div></th>
+    </tr>
+    <tr class="tablaformulario"> 
+        <th colspan="7"><div align="left"><?php echo $nomban; ?></div></th> 
+      </tr>
+        <tr> 
+        <th colspan="7">&nbsp;</th> 
+        </tr>
+</table>
+
+<table id="" border="0" cellpadding="2" cellspacing="2" width="88%"> 
+     
+    <tr class="tablaformulario"> 
+        <th width="7%"><div align="left"></div></th> 
+        <th width="40%"><div align="left">Nombre del Concepto</div></th>
+        <th width="19%"><div align="right">Asignaciones</div></th> 
+      <th width="18%"><div align="right">Deducciones</div></th> 
+      <th width="16%"><div align="right">Saldo</div></th> 
+  </tr> 
+</table>
+<table border="0" cellpadding="1" cellspacing="1" width="91%"> 
+     
+<tr class="tablaformulario"> 
+        <th height="14"><span class="Estilo1">____________________________________________________________________________________________________________________</span></th>
+  </tr> 
+</table>
+ <table id="" border="0" cellpadding="2" cellspacing="2" width="88%"> 
+<?php 
+$msrp2=$in->select($srp);
+while($rows=mysql_fetch_array($msrp2)) {
+ 	$codcon=$rows["codcon"];
+	$nomcon=$rows["nomcon"];
+	$asigna=$rows["asigna"];
+	$deduc=$rows["deduc"];
+
+$acum="select saldo from recibo_acumulado where codemp='".$cedula."' and fechispre='".$fe."' and codcon='".$codcon."'"; 
+$racum=$in->select($acum);
+$reracum=mysql_fetch_array($racum);
+$acumulado=$reracum["saldo"];
+?>	
+<tr class="tablaformulario"> 
+         <th width="7%"><div align="left"></div></th> 
+         <td width="40%"><?php echo utf8_encode($nomcon); ?></td>
+      <th width="19%"><div align="right"><?php echo number_format($asigna, 2); ?></div>
+      <div align="right"></div></th> 
+      <th width="18%"><div align="right"><?php echo number_format($deduc, 2); ?></div></th> 
+      <th width="16%"><div align="right"><?php echo number_format($acumulado, 2); ?></div></th> 
+   </tr> 
+<?php  
+$totasigna	= $totasigna+$asigna;
+ $totdeduc	= $totdeduc+$deduc;
+ $totacumulado	= $totacumulado+$acumulado;  	
+ } 
+ $neto= $totasigna- $totdeduc;
+ ?>  
+ </table>
+<table width="94%" border="0" cellpadding="1" cellspacing="1"> 
+<tr class="tablaformulario"> 
+        <th height="14"><div align="right">
+          <p>&nbsp;</p>
+          <p>&nbsp;</p>
+          <p>&nbsp;</p>
+        </div></th>
+  </tr>
+     
+<tr class="tablaformulario"> 
+        <th height="14"><div align="right"><span class="Estilo1">_________________________________________________________________________</span></div></th>
+  </tr> 
+</table>
+
+<table id="" border="0" cellpadding="2" cellspacing="2" width="88%"> 
+
+<tr class="tablaformulario"> 
+        <th width="20%"><div align="left">Recibi Conforme:</div></th> 
+        <th width="31%"><div align="right">TOTALES</div></th>
+    <th width="16%"><div align="right"><?php echo number_format($totasigna, 2); ?></div></th> 
+    <th width="17%"><div align="right"><?php echo number_format($totdeduc, 2); ?></div></th> 
+      <th width="16%"><div align="right"></div></th> 
+  </tr>   
+</table>
+<table id="" border="0" cellpadding="2" cellspacing="2" width="88%"> 
+
+<tr class="tablaformulario"> 
+        <th width="20%"><div align="left"></div></th> 
+    <th width="31%"><div align="right">NETO A COBRAR</div></th>
+    <th width="10%"><div align="right"><?php echo number_format($neto, 2); ?></div></th> 
+    <th width="23%"><div align="right"></div></th> 
+      <th width="16%"><div align="right"></div></th> 
+  </tr>  
+  <tr class="tablaformulario"> 
+        <th colspan="5"><div align="left">
+          <p>&nbsp;</p>
+          <p align="center" class="Estilo2">RECIBO DE PAGO ELECTRONICO</p>
+          <p align="center" class="Estilo2">LA INFORMACIÓN MOSTRADA EN ESTA PAGINA ES CONFIDENCIAL NO VALIDO PARA TRAMITES LEGALES, SOLO PARA USO DE CONSULTA</p>
+          <p align="center" class="Estilo2">&nbsp;</p>
+          <p align="center" class="Estilo2">&nbsp;</p>
+          <p align="center" class="Estilo2"><a href="javascript:window.print()"><img src="../../images/imprimir_formato_servicio.png" alt="Imprimir esta página" width="64" height="64" border="0" /></a></p>
+        </div>
+          <div align="right"></div>
+        <div align="right"></div>          <div align="right"></div></th> 
+  </tr> 
+</table>
+	 
+<?php   
+
+ } else {
+    
+ 
+?>
+<table id="" border="0" cellpadding="2" cellspacing="2" width="100%"> 
+    <thead> 
+        <tr> 
+            <th colspan="9" class="titulo_planilla"> 
+                 NO HAY DATOS REGISTRADOS EN ESA FECHA</th> 
+      </tr> 
+    </thead> 
+</table>
+<?php
+exit();
+}
+
+} 
+	 ?> 
+
+

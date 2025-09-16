@@ -1,0 +1,3143 @@
+<?php 
+	//header
+	include_once('../header/header.php');
+    if(empty($_SESSION['usuario'])){    
+        header("location:error.php?mensaje="."Usted No posee permisos para entrar a esta pag."."&tipoError="."UsuarioSinPermiso"."&area="."Funcionarios");
+    }
+	include_once('../config/conexionMySql.php');
+	include_once("../lib/validacionEntrada.php"); 
+?>
+ 
+
+<style>
+  body {
+    padding-bottom: 80px; /* espacio para que el footer fijo no tape contenido */
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 60px; /* ajusta según la altura real de tu footer */
+    background-color: #0e2d5c; /* mismo color que tu footer */
+    color: white;
+    z-index: 1000;
+  }
+
+ /* --------------------------------------------------------------------------------------- */
+	                /* TABLA DEL USUARIO CON USUARIO,CLAVE Y FOTO  */
+/* --------------------------------------------------------------------------------------- */
+
+#tabla_general {
+  width: 70%; /* Ocupa todo el ancho del contenedor */
+  border-collapse: collapse; /* Para que no haya espacios entre bordes */
+  font-size: 13px; /* Ajusta el tamaño de la fuente */
+}
+
+#tabla_general th, #tabla_general td {
+  padding: 8px 12px; /* Espaciado interno para celdas */
+  border: 1px solid #ddd; /* Bordes de las celdas */
+  text-align: left;
+  white-space: nowrap; /* Para evitar que el texto se divida en varias líneas */
+}
+
+#tabla_general th {
+  background-color: #f2f2f2;
+}
+
+																																	
+
+#tabla_general {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  transform: translateX(60px); /* mueve la tabla 50px hacia la derecha */
+  
+}
+
+/* --------------------------------------------------------------------------------------- */
+	/* Barra de botones tipo menú horizontal de la tabla de datos personales */
+/* --------------------------------------------------------------------------------------- */
+.barra-botones {
+    display: flex;
+    justify-content: center;
+    margin: 40px 0 0 0;
+    background: #17223b;
+    border-radius: 6px;
+    overflow: hidden;
+    width: fit-content;
+    min-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+.barra-botones form,
+.barra-botones a {
+    margin: 0;
+    padding: 0;
+}
+.barra-botones button,
+.barra-botones a {
+    background: #17223b;
+    color: #fff;
+    border: none;
+    border-right: 1px solid #2c3550;
+    width: 180px;
+    height: 60px;
+    font-size: 1.15em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+.barra-botones button:last-child,
+.barra-botones a:last-child {
+    border-right: none;
+}
+.barra-botones button:hover,
+.barra-botones a:hover {
+    background: #22305a;
+    color: #fff;
+    text-decoration: none;
+}
+.barra-botones i {
+    font-size: 1.3em;
+}			
+
+
+
+/* --------------------------------------------------------------------------------------- */
+	                           /* TABLA DE LA DATOS PERSONALES */
+/* --------------------------------------------------------------------------------------- */
+						
+/* Tabla de datos personales */
+.tabla-datos-personales {
+    width: 100%;
+    max-width: 900px; /* Limita el ancho máximo */
+    margin-left: auto;
+    margin-right: auto;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    margin-bottom: 30px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+.tabla-datos-personales th {
+    background: #22305A;
+    color: #fff;
+    font-weight: bold;
+    text-align: left;
+    padding: 6px 14px; /* Menos alto */
+    font-size: 1.05em;
+}
+.tabla-datos-personales td {
+    padding: 6px 14px; /* Menos alto */
+    border-bottom: 1px solid #e3e3e3;
+    font-size: 0.98em;
+    color: #222;
+    background: #fff;
+}
+.tabla-datos-personales tr:last-child td {
+    border-bottom: none;
+}
+
+.panel-title.titulo-datos-personales {
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin: 0 auto;
+    font-size: 1.5em;
+    position: relative;
+}
+.encabezado-datos-personales {
+    width: 100%;
+    margin: 0 auto;
+}
+
+ /* --------------------------------------------------------------------------------------- */
+					 /* CSS DEL CUADRO DE ACCESO AL SISTEMA */
+/* --------------------------------------------------------------------------------------- *
+
+/* Panel de acceso a sistemas internos */
+.panel-acceso-sistemas {
+    background: #f5f6fa;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    padding: 30px 30px 20px 30px;
+    margin-bottom: 30px;
+    margin-top: 20px;
+}
+
+.barra-superior-acceso {
+    background: #17223b;
+    color: #fff;
+    border-radius: 8px 8px 0 0;
+    padding: 16px 24px;
+    font-size: 1.25em;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.barra-superior-acceso .titulo {
+    font-size: 1.15em;
+    font-weight: bold;
+}
+
+.barra-superior-acceso .opciones {
+    font-size: 1em;
+    font-weight: 400;
+}
+
+.barra-superior-acceso .iconos {
+    display: flex;
+    gap: 18px;
+}
+
+.barra-superior-acceso .iconos i {
+    font-size: 1.5em;
+    color: #f7c325;
+}
+
+.pasos-acceso {
+    background: #fff;
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.03);
+}
+
+.pasos-acceso .paso {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.1em;
+    color: #22305A;
+    font-weight: 500;
+}
+
+.pasos-acceso .paso .badge {
+    background: #f7c325;
+    color: #222;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1em;
+}
+
+.botones-acceso {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.botones-acceso .btn {
+    background: #17223b;
+    color: #fff;
+    border-radius: 8px;
+    font-size: 1.1em;
+    padding: 6px 22px;
+    border: none;
+    transition: background 0.2s;
+}
+
+.botones-acceso .btn:hover {
+    background: #22305A;
+    color: #fff;
+}
+
+.sistemas-internos-opciones {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    gap: 10px;
+}
+
+.sistemas-internos-opciones .opcion {
+    flex: 1;
+    text-align: center;
+    font-weight: bold;
+    color: #22305A;
+    font-size: 1.1em;
+}
+
+.sistemas-internos-opciones .radios {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+}
+
+.sistemas-internos-opciones input[type="radio"] {
+    accent-color: #f7c325;
+    width: 22px;
+    height: 22px;
+}
+
+.sistemas-internos-opciones input[type="radio"]:checked {
+    accent-color: #e74c3c;
+}
+
+.sistemas-internos-opciones label {
+    margin-left: 6px;
+    font-weight: 400;
+    font-size: 1em;
+}
+
+
+
+
+
+
+
+
+
+</style>
+
+<?php 
+	$classconec= new conexion();
+    $fecha_actual=date("Y-m-d");
+    $hora_actual=date("H:i:s");	
+   	if($_SESSION['nivel'] == 1 or $_SESSION['usuario'] == "administrador"){
+		$queryrp2="select cedula, nombre, apellido from usuario order by cedula"; 
+	}else{
+		$queryrp2="select cedula, nombre, apellido from usuario where estatus = 'A' order by cedula"; 
+	}
+	$Rqueryrp3=$classconec->consulta_lista($queryrp2);
+
+    if(isset($_POST['boton'])){
+    	if($_POST['boton'] == "guardar"){
+    		if(comprobarValoresPOST($_POST)){			
+    			foreach ($_POST as $key => $valoresNull) {
+    				if($valoresNull == "No fue suministrado/No posee"){
+    					$_POST[$key] = null;
+    				}
+    			}
+    			$cadenaSql="update usuario set ".
+    								"nombre='".strtoupper($_POST['nombre'])."', ".
+    								"apellido='".strtoupper($_POST['apellido'])."', ".
+    								"correo='".strtoupper($_POST['emailInstu'])."', ".
+    								"usuario='".strtolower($_POST['usuario'])."', ".
+    								"clave='".$_POST['claveUsuario']."', ".
+    								"estatus='".$_POST['estatus']."', ".
+    								"correoper='".strtoupper($_POST['emailPerson'])."', ".
+    								"telef1='".$_POST['tel_cel']."', ".
+    								"telef2='".$_POST['tel_loc']."' ".
+    								"where cedula='".$_POST['cedula']."' ";
+    			$conexionPgSql= new conexion();
+    			if ($conexionPgSql->envia_registroweb($cadenaSql) == true){
+    				$ejecucion['proceso'] = TRUE;
+    				$ejecucion['mensaje'] = "<i class='fa fa-check fa-lg text-success'></i> Modificado con exito los datos";
+    			}else{	
+    				$ejecucion['proceso'] = FALSE;
+    				$ejecucion['mensaje'] = "<i class='fa fa-times fa-lg text-danger'></i> Error al momento de insertar, datos incorrectos";
+    			}
+    		}else{
+    			$ejecucion['proceso'] = FALSE;
+    			$ejecucion['mensaje'] = "<i class='fa fa-times fa-lg text-danger'></i> Algunos valores se encuentran vacios";
+    		}
+    	}
+    }
+
+	//OPCION PARA GUARDAR EL ACCESO A LOS SITEMAS INTERNOS
+    if(isset($_POST['accion'])){
+        if ($_POST['accion'] == "insertarSistemasI"){
+            $queryregistroweb="insert into usuario_sistemas (cedula, ".
+            				                                "sigebip, ".
+            				                                "sigestec, ".
+            				                                "sigeseg, ".
+            				                                "sigecop, ".
+            				                                "sigi, ".
+            				                                "centinela, ".
+            				                                "oac, ".
+            				                                "fec_reg, ".
+            				                                "hora) ".
+    															"values ".
+    														"('".$_POST['cedula']."', ".
+    														 "'".$_POST['sigebip']."', ".
+    														 "'".$_POST['sigestec']."', ".
+    														 "'".$_POST['sigeseg']."', ".
+    														 "'".$_POST['sigecop']."', ".
+    														 "'".$_POST['sigi']."', ".
+    														 "'".$_POST['centinela']."', ".
+    														 "'".$_POST['oac']."', ".
+    														 "'".$fecha_actual."', ".
+    														 "'".$hora_actual."')";
+            if ($classconec->envia_registroweb($queryregistroweb) == true){
+    			$ejecucion['proceso'] = TRUE;
+    			$ejecucion['mensaje'] = "<i class='fa fa-check fa-lg text-success'></i> Actualizacion de sistemas Internos realizada con exito";
+    		}else{	
+    			$ejecucion['proceso'] = FALSE;
+    			$ejecucion['mensaje'] = "<i class='fa fa-times fa-lg text-danger'></i> Error al momento de actualizar accesos a Sistemas Internos";
+    		}
+        }//LLAVE FINAL INSERTAR OPCIONES ACCESO SISTEMAS
+
+        if ($_POST['accion'] == "modificarSistemasI"){
+            $queryregistroweb="UPDATE usuario_sistemas set ".
+            										  "sigebip='".$_POST['sigebip']."', ".
+            										  "sigestec='".$_POST['sigestec']."',  ".
+            										  "sigeseg='".$_POST['sigeseg']."', ".
+            										  "sigi='".$_POST['sigi']."', ".
+            										  "centinela='".$_POST['centinela']."', ".
+            										  "oac='".$_POST['oac']."', ".
+            										  "recibo='".$_POST['rdp']."', ".
+            										  "prima_ant='".$_POST['prima_ant']."', ".
+            										  "fec_reg='".$fecha_actual."' , ".
+            										  "hora='".$hora_actual."' ".
+            										  "where ".
+            										  "cedula='".$_POST['cedula']."'";
+            if ($classconec->envia_registroweb($queryregistroweb) == true){
+    			$ejecucion['proceso'] = TRUE;
+    			$ejecucion['mensaje'] = "<i class='fa fa-check fa-lg text-success'></i> Actualizacion de acceso a Sistemas Internos con exito";
+    		}else{	
+    			$ejecucion['proceso'] = FALSE;
+    			$ejecucion['mensaje'] = "<i class='fa fa-times fa-lg text-danger'></i> Error al momento de actualizar accesos a Sistemas Internos";
+    		}
+        }//LLAVE FINAL MODIFICAR OPCIONES ACCESO SISTEMAS
+
+        if ($_POST['accion'] == "insertarRecordAsi"){
+            $queryregistroweb2="insert into biometrico (cedula, ".
+    												   "dbi, ".
+    												   "dga, ".
+    												   "dst, ".
+    												   "pre, ".
+    												   "ube, ".
+    												   "uaf, ".
+    												   "udt, ".
+    												   "upp, ".
+    												   "upt, ".
+    												   "urh, ".
+    												   "cah, ".
+    												   "cju, ".
+    												   "oac, ".
+    												   "fec_reg, ".
+    												   "hora, ".
+    												   "lsg) ".
+        											   		"values ".
+        											   "('".$_POST['cedula']."', ".
+        											    "'".$_POST['dicBiblio']."', ".
+        											    "'".$_POST['dirGestionAdm']."', ".
+        											    "'".$_POST['dirServicioTec']."', ".
+        											    "'".$_POST['presidencia']."', ".
+        											    "'".$_POST['unidadBiblioteca']."', ".
+        											    "'".$_POST['unidadAdmin']."', ".
+        											    "'".$_POST['unidadDesTecno']."', ".
+        											    "'".$_POST['unidadPlan']."', ".
+        											    "'".$_POST['unidadProcTec']."', ".
+        											    "'".$_POST['unidadRecursos']."', ".
+        											    "'".$_POST['cajaAhorro']."', ".
+        											    "'".$_POST['consulJuridica']."', ".
+        											    "'".$_POST['oficAtencion']."', ".
+        											    "'".$fecha_actual."', ".
+        											    "'".$hora_actual."', ".
+        											    "'".$_POST['uniRedBiblio']."')";
+            if ($classconec->envia_registroweb($queryregistroweb2) == true){
+    			$ejecucion['proceso'] = TRUE;
+    			$ejecucion['mensaje'] = "<i class='fa fa-check fa-lg text-success'></i> Actualizacion accesos a Record de Asistencia con exito";
+    		}else{	
+    			$ejecucion['proceso'] = FALSE;
+    			$ejecucion['mensaje'] = "<i class='fa fa-times fa-lg text-danger'></i> Error al momento de actualizar accesos a Record de Asistencia";
+    		}
+        }//
+
+
+        if ($_POST['accion'] == "modificarRecordAsi"){
+            $queryregistroweb2="UPDATE biometrico set ".
+            									 "dbi='".$_POST['dicBiblio']."', ".
+            									 "dga='".$_POST['dirGestionAdm']."', ".
+            									 "dst='".$_POST['dirServicioTec']."', ".
+            									 "pre='".$_POST['presidencia']."', ".
+            									 "ube='".$_POST['unidadBiblioteca']."', ".
+            									 "uaf='".$_POST['unidadAdmin']."', ".
+            									 "udt='".$_POST['unidadDesTecno']."', ".
+            									 "upp='".$_POST['unidadPlan']."', ".
+            									 "upt='".$_POST['unidadProcTec']."', ".
+            									 "urh='".$_POST['unidadRecursos']."', ".
+            									 "cah='".$_POST['cajaAhorro']."', ".
+            									 "cju='".$_POST['consulJuridica']."', ".
+            									 "oac='".$_POST['oficAtencion']."', ".
+            									 "fec_reg='".$fecha_actual."', ".
+            									 "hora='".$hora_actual."', ".
+            									 "urb='".$_POST['uniRedBiblio']."' ".
+            									 "where ".
+            									 "cedula='".$_POST['cedula']."'";
+            if ($classconec->envia_registroweb($queryregistroweb2) == true){
+    			$ejecucion['proceso'] = TRUE;
+    			$ejecucion['mensaje'] = "<i class='fa fa-check fa-lg text-success'></i> Actualizacion accesos a Record de Asistencia con exito";
+    		}else{	
+    			$ejecucion['proceso'] = FALSE;
+    			$ejecucion['mensaje'] = "<i class='fa fa-times fa-lg text-danger'></i> Error al momento de actualizar accesos a Record de Asistencia";
+    		}
+        }
+
+
+        /**
+        EJECUCION DE HABILITAR/INHABILITAR ARCHIVOS Y FORMATOS
+        **/
+        if ($_POST['accion'] == "inhabilitarArchivo"){
+            $cadenaSql="Delete from archivo_descarga ".
+            		   "where ".
+            		   "id_archivo='".$_POST['archivosQuePosee']."' ".
+            		   "and ".
+            		   "cedula='".$_POST['cedula']."'";
+            if ($classconec->envia_registroweb($cadenaSql) == true){
+    			$ejecucion['proceso'] = TRUE;
+    			$ejecucion['mensaje'] = "<i class='fa fa-check fa-lg text-success'></i> Documento inhabilitado con exito";
+    		}else{	
+    			$ejecucion['proceso'] = FALSE;
+    			$ejecucion['mensaje'] = "<i class='fa fa-times fa-lg text-danger'></i> Error al momento de inhabilitar el documento";
+    		}
+        }
+
+        if ($_POST['accion'] == "habilitarArchivo"){
+            $queryregad="insert into archivo_descarga (cedula, ".
+            										  "id_archivo, ".
+            										  "fec_reg, ".
+            										  "hora) ".
+        											  "values ".
+        											  "('".$_POST['cedula']."', ".
+        											   "'".$_POST['archivosTodos']."', ".
+        											   "'".$fecha_actual."', ".
+        											   "'".$hora_actual."')"; 
+            if ($classconec->envia_registroweb($queryregad) == true){
+    			$ejecucion['proceso'] = TRUE;
+    			$ejecucion['mensaje'] = "<i class='fa fa-check fa-lg text-success'></i> Archivo Habilitado con exito";
+    		}else{	
+    			$ejecucion['proceso'] = FALSE;
+    			$ejecucion['mensaje'] = "<i class='fa fa-times fa-lg text-danger'></i> Error al momento de Habilitar el archivo";
+    		}
+        }
+
+        if($_POST['accion'] == "inhabilitarTodos"){
+        	echo "<pre>";
+        	var_dump($_POST);
+        	echo "</pre>";
+    		$cadenaConsultaPosee= "select id, nombre from archivos, archivo_descarga b  where id=b.id_archivo and cedula='".$_POST['cedula']."' and tipo= '".$_POST['tipoDoc']."' order by nombre";
+    		$recursoArchivosPosee=$classconec->consulta_lista($cadenaConsultaPosee); 	
+    		while ($comad2=pg_fetch_array($recursoArchivosPosee)){
+    	        $cadenaSql="Delete from archivo_descarga where cedula='".$_POST['cedula']."' and id_archivo ='".$comad2['0']."'";
+    	        $classconec->envia_registroweb($cadenaSql);
+    		} 
+    		$ejecucion['proceso'] = TRUE;
+    		$ejecucion['mensaje'] = "<i class='fa fa-check fa-lg text-success'></i> Documentos Inhabilitados con exito";
+        }
+
+        if ($_POST['accion'] == "habilitarTodosFormatos"){
+            $cadenaSql="SELECT id FROM archivos where tipo = 'FORMATOS INSTITUCIONALES' ORDER BY nombre";
+            $Resqueryudt2=$classconec->consulta_lista($cadenaSql);
+            while ($combo2=pg_fetch_array($Resqueryudt2)){	
+                $usua_intra="SELECT id_archivo FROM archivo_descarga where id_archivo = '".$combo2['0']."' and cedula = '".$_POST['cedula']."'";
+                $clas_usua_intra=$classconec->consulta_lista($usua_intra);
+                $res_clas_usua_intra=pg_num_rows($clas_usua_intra);								
+                if ($res_clas_usua_intra == 0){		 
+                    $queryregad="insert into archivo_descarga (cedula, ".
+                    										  "id_archivo, ".
+                    										  "fec_reg, ".
+                    										  "hora) ".
+                    										  "values ".
+                    										  "('".$_POST['cedula']."', ".
+                    										   "'".$combo2['0']."', ".
+                    										   "'".$fecha_actual."', ".
+                    										   "'".$hora_actual."')";
+                    $classconec->envia_registroweb($queryregad);
+                } 
+            }	
+    		$ejecucion['proceso'] = TRUE;
+    		$ejecucion['mensaje'] = "<i class='fa fa-check fa-lg text-success'></i> Todos los Formatos Habilitados con exito";
+        }
+
+        if ($_POST['accion'] == "habilitarTodosArchivo"){
+            $cadenaSql="SELECT id FROM archivos where tipo = 'DOCUMENTOS NORMATIVOS' ORDER BY nombre";
+            $Resqueryudt2=$classconec->consulta_lista($cadenaSql);
+            while ($combo2=pg_fetch_array($Resqueryudt2))
+            {	
+                $usua_intra="SELECT id_archivo FROM archivo_descarga where id_archivo = '".$combo2['0']."' and cedula = '".$_POST['cedula']."'";
+                $clas_usua_intra=$classconec->consulta_lista($usua_intra);
+                $res_clas_usua_intra=pg_num_rows($clas_usua_intra);								
+                if ($res_clas_usua_intra == 0){		 
+                    $queryregad="insert into archivo_descarga (cedula, ".
+                    										  "id_archivo, ".
+                    										  "fec_reg, ".
+                    										  "hora) ".
+                    										  "values ".
+                    										  "('".$_POST['cedula']."', ".
+                    										   "'".$combo2['0']."', ".
+                    										   "'".$fecha_actual."', ".
+                    										   "'".$hora_actual."')";
+                    $classconec->envia_registroweb($queryregad);
+                } 
+            }	
+    		$ejecucion['proceso'] = TRUE;
+    		$ejecucion['mensaje'] = "<i class='fa fa-check fa-lg text-success'></i> Todos los Archivos Habilitados con exito";
+        }
+
+        if($_POST['accion']== "habilitarTodosArchivosV"){
+            $cadenaSql="SELECT id FROM archivos where tipo = 'ARCHIVOS VARIOS' ORDER BY nombre";
+            $Resqueryudt2=$classconec->consulta_lista($cadenaSql);
+            while ($combo2=pg_fetch_array($Resqueryudt2))
+            {	
+                $usua_intra="SELECT id_archivo FROM archivo_descarga where id_archivo = '".$combo2['0']."' and cedula = '".$_POST['cedula']."'";
+                $clas_usua_intra=$classconec->consulta_lista($usua_intra);
+                $res_clas_usua_intra=pg_num_rows($clas_usua_intra);								
+                if ($res_clas_usua_intra == 0){		 
+                    $queryregad="insert into archivo_descarga (cedula, ".
+                    										  "id_archivo, ".
+                    										  "fec_reg, ".
+                    										  "hora) ".
+                    										  "values ".
+                    										  "('".$_POST['cedula']."', ".
+                    										   "'".$combo2['0']."', ".
+                    										   "'".$fecha_actual."', ".
+                    										   "'".$hora_actual."')";
+                    $classconec->envia_registroweb($queryregad);
+                } 
+            }	
+    		$ejecucion['proceso'] = TRUE;
+    		$ejecucion['mensaje'] = "<i class='fa fa-check fa-lg text-success'></i> Todos los Archivos Habilitados con exito";
+        }
+    }
+    /**
+	FINAL DE LOS MODIFICADORES DE ARCHIVOS/FORMATOS
+    **/
+?>
+
+
+						
+									<?php
+                                        if(isset($_POST['boton'])){
+    										if( $_POST['boton'] == "guardar"){
+                                                $mensaje = true;
+    										}else{
+                                                $mensaje = false;
+                                            }
+                                        }
+                                        if(isset($_POST['accion'])){
+                                            if(($_POST['accion'] == "insertarSistemasI") or ( $_POST['accion'] == "modificarSistemasI") or ($_POST['accion'] == "modificarRecordAsi") or ($_POST['accion'] == "insertarRecordAsi") or ($_POST['accion'] == "habilitarArchivo") or ($_POST['accion'] == "inhabilitarArchivo") or($_POST['accion'] == "inhabilitarTodos") or ($_POST['accion'] == "habilitarTodosFormatos") or ($_POST['accion'] == "habilitarTodosArchivo") or ($_POST['accion'] == "habilitarTodosArchivosV")){
+                                                $mensaje = true;
+                                            }else{
+                                                $mensaje= false;
+                                            }
+
+                                        }
+
+                                        if(isset($_POST['accion'])){
+                                            if($mensaje == true){
+                                                echo $ejecucion['mensaje'];
+                                            }else{
+                                                echo $ejecucion['mensaje'];
+                                            }
+                                        }
+									?>
+								</h4>
+							</div>
+						</div>
+					<div class="row justify-content-center" style="margin-top:40px;">
+    <div class="col-md-8 col-md-offset-2">
+        <div style="background:#17223b; color:#fff; border-radius:8px; padding:10px 0; margin-bottom:30px; font-size:1.3em; text-align:center;">
+            Búsqueda de usuario
+        </div>
+    </div>
+    <div class="col-md-8 col-md-offset-2">
+        <div style="background:#fff; border-radius:12px; padding:40px 30px 30px 30px; box-shadow:0 2px 10px rgba(0,0,0,0.05);">
+            <form class="form-horizontal" method="POST" autocomplete="off">
+                <div class="row" style="margin-bottom:20px;">
+                    <div class="col-md-4 text-center">
+                        <label style="font-size:1.3em; font-weight:400;">Selecciona un usuario</label>
+                        <select id="cedula" name="cedula" class="form-control" style="margin-top:10px;">
+                            <option value=""> </option>
+                            <?php								
+                                while ($combo2=pg_fetch_array($Rqueryrp3))
+                                {
+                                    print '<option value="'.$combo2['0'].'">'.$combo2['0'].',  '.$combo2['1'].' '.$combo2['2'].'</option>';
+                                }
+                            ?>
+                        </select>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <label style="font-size:1.3em; font-weight:400;">Ingresa el Nombre</label>
+                        <input type="text" id="nombre" name="nombre" class="form-control" style="margin-top:10px;" placeholder=""/>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <label style="font-size:1.3em; font-weight:400;">Ingresa Apellido</label>
+                        <input type="text" id="apellido" name="apellido" class="form-control" style="margin-top:10px;" placeholder=""/>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 text-right">
+                        <button id="boton" name="boton" value="Buscar" type="submit" class="btn" style="background:#f7c325; color:#222; border-radius:8px; font-size:1.3em; padding:6px 24px;">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="row justify-content-center" style="margin-top:60px ;">
+    <div class="col-md-8 col-md-offset-2">
+        <div style="background:#e3e3d7; border-radius:12px; padding:30px 30px 20px 30px; display:flex; align-items:center;">
+            <div style="flex:0 0 120px; text-align:center;">
+					<?php
+						// Determinar la cédula a mostrar (buscado o sesión)
+						if (isset($_POST['boton']) && $_POST['boton'] == 'Buscar' && !empty($_POST['cedula'])) {
+							$cedulaFoto = $_POST['cedula'];
+						} else {
+							$cedulaFoto = $_SESSION['cedula'];
+						}
+						$rutaFoto = "../imagenes/fotos/" . $cedulaFoto . ".jpg";
+						if (!file_exists($rutaFoto) || empty($cedulaFoto)) {
+							$rutaFoto = "../imagenes/fotos/general.jpg";
+						}
+					?>
+					<img src="<?php echo $rutaFoto; ?>" alt="Foto usuario" style="width:100px; height:100px; object-fit:cover; border-radius:50%; background:#fff; border:4px solid #fff;">
+				</div>
+            <div style="flex:1; margin-left:30px;">
+                <?php
+                // NUEVO: Obtener datos del usuario buscado o del usuario en sesión
+                $usuarioSuperior = '';
+                $claveSuperior = '';
+                if (isset($_POST['boton']) && $_POST['boton'] == "Buscar") {
+                    // Buscar usuario por cédula, nombre o apellido
+                    $where = "";
+                    if (!empty($_POST['cedula'])) {
+                        $where = "cedula = '".pg_escape_string($_POST['cedula'])."'";
+                    } elseif (!empty($_POST['nombre']) && !empty($_POST['apellido'])) {
+                        $where = "nombre ILIKE '".pg_escape_string(strtoupper($_POST['nombre']))."%' AND apellido ILIKE '".pg_escape_string(strtoupper($_POST['apellido']))."%'";
+                    }
+                    if ($where != "") {
+                        $query = "SELECT usuario, clave FROM usuario WHERE $where";
+                        $res = $classconec->consulta_lista($query);
+                        $row = pg_fetch_assoc($res);
+                        if ($row) {
+                            $usuarioSuperior = $row['usuario'];
+                            $claveSuperior = $row['clave'];
+                        }
+                    }
+                }
+                // Si no hay búsqueda o no se encontró, mostrar usuario de sesión
+                if ($usuarioSuperior == '' || $claveSuperior == '') {
+                    $query = "SELECT usuario, clave FROM usuario WHERE usuario = '".pg_escape_string($_SESSION['usuario'])."'";
+                    $res = $classconec->consulta_lista($query);
+                    $row = pg_fetch_assoc($res);
+                    if ($row) {
+                        $usuarioSuperior = $row['usuario'];
+                        $claveSuperior = $row['clave'];
+                    }
+                }
+                ?>
+                <form class="form-horizontal" autocomplete="off">
+                    <div class="form-group" style="margin-bottom:18px;">
+                        <label style="display:block; text-align:center; font-size:1.2em;">Usuario</label>
+                        <input type="text" id="usuarioInput" class="form-control" style="text-align:center;" value="<?php echo htmlspecialchars($usuarioSuperior); ?>" readonly>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label style="display:block; text-align:center; font-size:1.2em;">Clave</label>
+                        <div style="position:relative;">
+                            <input type="password" id="claveInput" class="form-control" style="text-align:center; padding-right:40px;" value="<?php echo htmlspecialchars($claveSuperior); ?>" readonly>
+                            <span onclick="toggleClave()" style="position:absolute; right:12px; top:50%; transform:translateY(-50%); cursor:pointer;">
+                                <i id="ojoClave" class="fa fa-eye-slash"></i>
+                            </span>
+                        </div>
+                    </div>
+					  <input type="hidden" id="cedulaInput" value="<?php
+						if (isset($_POST['boton']) && $_POST['boton'] == 'Buscar' && !empty($_POST['cedula'])) {
+							echo htmlspecialchars($_POST['cedula']);
+						} else {
+							echo htmlspecialchars($_SESSION['cedula']);
+						}
+					?>">
+                </form>
+            </div>
+            <div style="flex:0 0 120px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:15px; margin-left:60px;">
+					<button id="btnEditarUsuario" class="btn" style="background:#f7c325; color:#222; border-radius:8px; width:48px; height:48px; font-size:1.7em;">
+						<i class="fa fa-pencil"></i>
+					</button>
+               
+            </div>
+        </div>
+        </div>
+		  </div>
+
+		
+	
+						<?php if (isset($_POST['boton']) && $_POST['boton'] == 'Buscar' && !empty($_POST['cedula'])): ?>
+				<div class="barra-botones">
+					<form method="POST">
+						<input type="hidden" name="cedula" value="<?php echo htmlspecialchars($cedulaFoto); ?>">
+						<button type="submit" name="boton" value="Modificar">
+							<i class="fa fa-pencil"></i> Modificar
+						</button>
+					</form>
+					<a href="../lib/MPDF57/examples/arc.php?cedula=<?php echo htmlspecialchars($cedulaFoto); ?>" target="_blank">
+						<i class="fa fa-file-pdf-o"></i> ARC
+					</a>
+					<a href="recibo_de_pago.php?cedula=<?php echo htmlspecialchars($cedulaFoto); ?>" target="_blank">
+						<i class="fa fa-money"></i> Recibo de pago
+					</a>
+					<a href="solicitud_constancia_trabajo.php?cedula=<?php echo htmlspecialchars($cedulaFoto); ?>" target="_blank">
+						<i class="fa fa-file-text-o"></i> Constancia
+					</a>
+				</div>
+			<?php endif; ?>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+						<div class="row">
+							<div class="col-md-11">
+								<?php
+                                    if((isset($_POST['boton']))){
+    									if ($_POST['boton'] == "Buscar") {
+    										if( (!empty($_POST['nombre'])) or (!empty($_POST['apellido'])) or (!empty($_POST['cedula'])) ){
+    										$textfield=$_POST['cedula'];
+											$textfield2 = isset($_POST['nombre']) ? $_POST['nombre'] : '';
+											$textfield3 = isset($_POST['apellido']) ? $_POST['apellido'] : '';
+    										$cedula=strlen($textfield);
+    										if ($cedula > 0) {
+    					                      	if($_SESSION['nivel'] == 1 or $_SESSION['usuario'] == "administrador"){
+    												$queryconsultacargo="select * from usuario where cedula='".$textfield."'"; 
+    											}else{
+    												$queryconsultacargo="select * from usuario where cedula='".$textfield."' and estatus='A'"; 
+    											}
+    										} else {
+    					                      	if($_SESSION['nivel'] == 1 or $_SESSION['usuario'] == "administrador"){
+    												$queryconsultacargo="select * from usuario where nombre LIKE '".trim(strtoupper($_POST['nombre']))."%' AND apellido LIKE '".trim(strtoupper($_POST['apellido']))."%'";
+    											}else{
+    												$queryconsultacargo="select * from usuario where estatus='A' and nombre LIKE '".trim(strtoupper($_POST['nombre']))."%' AND apellido LIKE '".trim(strtoupper($_POST['apellido']))."%'";
+    											}
+    										}
+    										$in= new Conectar();
+    										$classlista=$classconec->consulta_lista($queryconsultacargo);
+    										$classlista2=$classconec->consulta_lista($queryconsultacargo);
+    										$num_row=pg_fetch_row($classlista2);
+    										if ($num_row > 0){
+    											if (empty($cedula)) {
+    											echo "<br>".
+												 "<div class='table-wrapper'>".
+    												 "<table id='tabla_general' class='table table-bordered'>".
+    												 	 "<thead>".
+    														 "<tr>".
+    															 "<th>#</th>".
+																 "<th>Foto</th>".
+    															 "<th>Cedula</th>".
+    															 "<th>Nombre</th>".
+    															 "<th>Apellido</th>".
+    															 "<th>Cargo</th>";
+    							                      	if($_SESSION['nivel'] == 1 or $_SESSION['usuario'] == "administrador"){
+    							                      		echo "<th>Usuario</th>".
+    							                      			 "<th>Activo/Inactivo</th>";
+    													}		 
+    														echo "<th><i class='fa fa-eye fa-lg'></i></th>".
+    														 "</tr>".
+    													 "</thead>".
+    													 "<tbody>";
+
+														  $id = 0;
+
+    		   										while($row=pg_fetch_array($classlista)){
+    													$fe5=date("Y"."-"."m"."-"."d"); 
+    													$fe2=date("d"); 
+    													$fe3=date("F"); 
+    													if ($fe3=="January") $fe3="Enero";
+    													if ($fe3=="February") $fe3="Febrero";
+    													if ($fe3=="March") $fe3="Marzo";
+    													if ($fe3=="April") $fe3="Abril";
+    													if ($fe3=="May") $fe3="Mayo";
+    													if ($fe3=="June") $fe3="Junio";
+    													if ($fe3=="July") $fe3="Julio";
+    													if ($fe3=="August") $fe3="Agosto";
+    													if ($fe3=="September") $fe3="Septiembre";
+    													if ($fe3=="October") $fe3="Octubre";
+    													if ($fe3=="November") $fe3="Noviembre";
+    													if ($fe3=="December") $fe3="Diciembre";
+
+    													$fe4=date("Y");
+    													$fe5=date("F"); 
+    													if ($fe5=="January") $fe5="12";
+    													if ($fe5=="February") $fe5="01";
+    													if ($fe5=="March") $fe5="02";
+    													if ($fe5=="April") $fe5="03";
+    													if ($fe5=="May") $fe5="04";
+    													if ($fe5=="June") $fe5="05";
+    													if ($fe5=="July") $fe5="06";
+    													if ($fe5=="August") $fe5="07";
+    													if ($fe5=="September") $fe5="08";
+    													if ($fe5=="October") $fe5="09";
+    													if ($fe5=="November") $fe5="10";
+    													if ($fe5=="December") $fe5="11";
+
+    													if($fe5==12){
+    													$fe4=date("Y")-1;}
+    													$dianom=0; 
+    													if ($fe5=="01") $dianom="31";
+    													if ($fe5=="02") $dianom="28";
+    													if ($fe5=="03") $dianom="31";
+    													if ($fe5=="04") $dianom="30";
+    													if ($fe5=="05") $dianom="31";
+    													if ($fe5=="06") $dianom="30";
+    													if ($fe5=="07") $dianom="31";
+    													if ($fe5=="08") $dianom="31";
+    													if ($fe5=="09") $dianom="30";
+    													if ($fe5=="10") $dianom="31";
+    													if ($fe5=="11") $dianom="30";
+    													if ($fe5=="12") $dianom="31";
+    													$fechnom=$fe4."-".$fe5."-".$dianom;
+    													//--------------------------------------					
+    													//INSTANCIA DE LA CLASE QUE SE CONECTA CON SIGA EN ORACLE
+    													//$r=new conect();
+    													//INSTANCIA DE LA CLASE QUE SE CONECTA CON MYSQL
+    													$srp="select nomcar from recibo_pago where cedemp='".$row["cedula"]."' and fecnom='".$fechnom."'"; 
+    													$msrc=$in->select($srp);
+    													$rmsrp = mysqli_fetch_array($msrc);
+    													$nomcar=$rmsrp[0];
+    													$nomcar= str_replace("”", '"', $nomcar);
+    													$nomcar= str_replace("“", '"', $nomcar);
+    													$nomcar= str_replace("á", '&aacute;', $nomcar); 
+    													$nomcar= str_replace("Á", '&Aacute;', $nomcar);
+    													$nomcar= str_replace("à", '&aacute;', $nomcar); 
+    													$nomcar= str_replace("À", '&Aacute;', $nomcar);
+    													$nomcar= str_replace("é", '&eacute;', $nomcar);
+    													$nomcar= str_replace("è", '&eacute;', $nomcar);
+    													$nomcar= str_replace("È", '&Eacute;', $nomcar);
+    													$nomcar= str_replace("É", '&Eacute;', $nomcar);
+    													$nomcar= str_replace("ì", '&iacute;', $nomcar);
+    													$nomcar= str_replace("í", '&iacute;', $nomcar);
+    													$nomcar= str_replace("Ì", '&Iacute;', $nomcar);
+    													$nomcar= str_replace("Í", '&Iacute;', $nomcar);
+    													$nomcar= str_replace("ò", '&oacute;', $nomcar);
+    													$nomcar= str_replace("ó", '&oacute;', $nomcar);
+    													$nomcar= str_replace("Ó", '&Oacute;', $nomcar);
+    													$nomcar= str_replace("Ò", '&Oacute;', $nomcar);
+    													$nomcar= str_replace("ù", '&uacute;', $nomcar);
+    													$nomcar= str_replace("ú", '&uacute;', $nomcar);
+    													$nomcar= str_replace("Ù", '&Uacute;', $nomcar);
+    													$nomcar= str_replace("Ú", '&Uacute;', $nomcar);
+    													$nomcar= str_replace("ñ", '&ntilde;', $nomcar);
+    													$nomcar= str_replace("Ñ", '&Ntilde;', $nomcar);
+    													$nomcar= str_replace("ü", '&uuml;', $nomcar);
+    													$nomcar= str_replace("Ü", '&Uuml;', $nomcar);
+    										   $id = $id + 1;
+											   $foto = file_exists("../imagenes/fotos/".$row["cedula"].".jpg") ? "../imagenes/fotos/".$row["cedula"].".jpg" : "../imagenes/fotos/general.jpg";
+    										   echo "<tr>".
+    										          "<td>". $id ."</td>".
+													"<td><img src='".$foto."' alt='Foto' width='50'></td>". 
+    										          "<td>".$row["cedula"]."</td>".
+    										          "<td>".$row["nombre"]."</td>".
+    										          "<td>".$row["apellido"]."</td>";
+    										          if(empty($nomcar)){
+    										          	echo "<td>SIN CARGO(INACTIVO)</td>";
+    										          }else{										          	
+    										          	echo "<td>".$nomcar."</td>";
+    										          }
+    							                      	if($_SESSION['nivel'] == 1 or $_SESSION['usuario'] == "administrador"){
+    										       			echo "<td>".$row["usuario"]."</td>";
+    										       			if($row["estatus"] == "A"){
+    										       				echo "<td class='alert alert-success'><i class='fa fa-check fa-2x text-success'></i> Activo</td>";
+    										       			}else{
+    										       				echo "<td class='alert alert-danger'><i class='fa fa-close fa-2x text-danger'></i> Inactivo</td>";										       				
+    										       			}
+    										       		}
+    										       echo "<td>".
+    													"<form method='POST'>".
+    															"<input type='hidden' id='cedula' name='cedula' value='".$row["cedula"]."'/>".
+    															"<button id='boton' name='boton' value='Buscar' type='submit' class='btn btn-other'><i class='fa fa-street-view fa-lg'></i> Ver</button>".
+    													"</form>".
+    										          "</td>".
+    										        "</tr>";
+    										   }//END DEL WHILE
+    										} else {
+    									echo "<br>";
+    									echo "<div class='row clearfix'>";
+    											while($row=pg_fetch_array($classlista)){
+    													$fe5=date("Y"."-"."m"."-"."d"); 
+    													$fe2=date("d"); 
+    													$fe3=date("F"); 
+    													if ($fe3=="January") $fe3="Enero";
+    													if ($fe3=="February") $fe3="Febrero";
+    													if ($fe3=="March") $fe3="Marzo";
+    													if ($fe3=="April") $fe3="Abril";
+    													if ($fe3=="May") $fe3="Mayo";
+    													if ($fe3=="June") $fe3="Junio";
+    													if ($fe3=="July") $fe3="Julio";
+    													if ($fe3=="August") $fe3="Agosto";
+    													if ($fe3=="September") $fe3="Septiembre";
+    													if ($fe3=="October") $fe3="Octubre";
+    													if ($fe3=="November") $fe3="Noviembre";
+    													if ($fe3=="December") $fe3="Diciembre";
+
+    													$fe4=date("Y");
+    													$fe5=date("F"); 
+    													if ($fe5=="January") $fe5="12";
+    													if ($fe5=="February") $fe5="01";
+    													if ($fe5=="March") $fe5="02";
+    													if ($fe5=="April") $fe5="03";
+    													if ($fe5=="May") $fe5="04";
+    													if ($fe5=="June") $fe5="05";
+    													if ($fe5=="July") $fe5="06";
+    													if ($fe5=="August") $fe5="07";
+    													if ($fe5=="September") $fe5="08";
+    													if ($fe5=="October") $fe5="09";
+    													if ($fe5=="November") $fe5="10";
+    													if ($fe5=="December") $fe5="11";
+
+    													if($fe5==12){
+    													$fe4=date("Y")-1;}
+    													$dianom=0; 
+    													if ($fe5=="01") $dianom="31";
+    													if ($fe5=="02") $dianom="28";
+    													if ($fe5=="03") $dianom="31";
+    													if ($fe5=="04") $dianom="30";
+    													if ($fe5=="05") $dianom="31";
+    													if ($fe5=="06") $dianom="30";
+    													if ($fe5=="07") $dianom="31";
+    													if ($fe5=="08") $dianom="31";
+    													if ($fe5=="09") $dianom="30";
+    													if ($fe5=="10") $dianom="31";
+    													if ($fe5=="11") $dianom="30";
+    													if ($fe5=="12") $dianom="31";
+    													$fechnom=$fe4."-".$fe5."-".$dianom;
+
+    												$srp="select nomcar from recibo_pago where cedemp='".$row["cedula"]."' and fecnom='".$fechnom."'"; 
+    												$msrc=$in->select($srp);
+    												$rmsrp = mysqli_fetch_array($msrc);
+    												$nomcar=$rmsrp[0];
+    												$nomcar= str_replace("”", '"', $nomcar);
+    												$nomcar= str_replace("“", '"', $nomcar);
+    												$nomcar= str_replace("á", '&aacute;', $nomcar); 
+    												$nomcar= str_replace("Á", '&Aacute;', $nomcar);
+    												$nomcar= str_replace("à", '&aacute;', $nomcar); 
+    												$nomcar= str_replace("À", '&Aacute;', $nomcar);
+    												$nomcar= str_replace("é", '&eacute;', $nomcar);
+    												$nomcar= str_replace("è", '&eacute;', $nomcar);
+    												$nomcar= str_replace("È", '&Eacute;', $nomcar);
+    												$nomcar= str_replace("É", '&Eacute;', $nomcar);
+    												$nomcar= str_replace("ì", '&iacute;', $nomcar);
+    												$nomcar= str_replace("í", '&iacute;', $nomcar);
+    												$nomcar= str_replace("Ì", '&Iacute;', $nomcar);
+    												$nomcar= str_replace("Í", '&Iacute;', $nomcar);
+    												$nomcar= str_replace("ò", '&oacute;', $nomcar);
+    												$nomcar= str_replace("ó", '&oacute;', $nomcar);
+    												$nomcar= str_replace("Ó", '&Oacute;', $nomcar);
+    												$nomcar= str_replace("Ò", '&Oacute;', $nomcar);
+    												$nomcar= str_replace("ù", '&uacute;', $nomcar);
+    												$nomcar= str_replace("ú", '&uacute;', $nomcar);
+    												$nomcar= str_replace("Ù", '&Uacute;', $nomcar);
+    												$nomcar= str_replace("Ú", '&Uacute;', $nomcar);
+    												$nomcar= str_replace("ñ", '&ntilde;', $nomcar);
+    												$nomcar= str_replace("Ñ", '&Ntilde;', $nomcar);
+    												$nomcar= str_replace("ü", '&uuml;', $nomcar);
+    												$nomcar= str_replace("Ü", '&Uuml;', $nomcar);
+
+
+																									
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+																		
+
+																		echo "
+																												
+																		<?php
+																		<div style='width:100%; display:flex; justify-content:center;'>
+																			<h3 class='panel-title titulo-datos-personales' style='font-size:1.7em; font-weight:bold; margin: 30px 0 20px 0;'>
+																				<i class='fa fa-street-view fa-lg faa-pulse animated'></i> Datos Personales
+																			</h3>
+																		</div>
+																		<div class='panel-body cuerpo-datos-personales'>
+																		<table class='tabla-datos-personales'>
+																			<tr>
+																				<th>Nº C.I</th>
+																				<td>".$row[0]."</td>
+																				<th>Nombre</th>
+																				<td>".$row[1]."</td>
+																			</tr>
+																			<tr>
+																				<th>Apellido</th>
+																				<td>".$row[2]."</td>
+																				<th>Cargo</th>
+																				<td>"; if(empty($nomcar)){echo"SIN CARGO(INACTIVO)";}else{echo $nomcar;} echo "</td>
+																			</tr>
+																			<tr>
+																				<th>Email Personal</th>
+																				<td>"; if($row['3'] != NULL) echo $row[3]; else echo "notiene@notiene.com"; echo "</td>
+																				<th>Email Inst.</th>
+																				<td>"; if($row['12'] != NULL) echo $row[12]; else echo "notiene@notiene.com"; echo "</td>
+																			</tr>
+																			<tr>
+																				<th>Tel. Celular</th>
+																				<td>"; if($row['13'] != NULL) echo $row[13]; else echo "No fue suministrado/No posee"; echo "</td>
+																				<th>Tel. Habitación</th>
+																				<td>"; if($row['14'] != NULL) echo $row[14]; else echo "No fue suministrado/No posee"; echo "</td>
+																			</tr>";
+																			if($_SESSION['nivel'] == 1 or $_SESSION['usuario'] == "administrador"){
+																				echo "
+																				<tr>
+																					<th>Estatus</th>
+																					<td colspan='3'>
+																						<form method='POST' style='display:inline; margin:0;'>
+																							<input type='hidden' name='cedula' value='".$row[0]."'>
+																							<select name='estatus' id='estatus' class='form-control' style='width:150px; display:inline-block;'>
+																								<option value='A' ".($row['6']=='A'?'selected':'').">Activo</option>
+																								<option value='N' ".($row['6']=='N'?'selected':'').">Inactivo</option>
+																							</select>
+																							<input name='boton' id='boton' type='hidden' value='guardar'/>
+
+    																						</form>
+																					</td>
+																				</tr>";
+																			}
+																		echo "
+																		</table>
+																		</div>
+																		";
+																		// ...resto del código...
+
+    								                      	if($_SESSION['nivel'] == 1 or $_SESSION['usuario'] == "administrador"){
+    									                        echo "<div class='form-group'>".
+    									                                
+    									                            "<div class='form-group'>".
+    									                                 "<label class='col-md-2 control-label'>Estatus</label>".
+    									                                 "<div class='col-md-4'>".
+    									                                     "<select name='estatus' id='estatus' class='selectpicker' data-width='270'>";
+    									                                     if($row['6'] == "A"){
+    									                                     	echo "<option value='A' selected>Activo</option>".
+    									                                     		 "<option value='N'>Inactivo</option>";
+    									                                     }else{
+    									                                     	echo "<option value='A'>Activo</option>".
+    									                                     		 "<option value='N' selected>Inactivo</option>";
+    									                                     }
+    									                                echo "</select>".
+    							                                        "<input name='boton' id='boton' type='hidden' class='form-control' value='guardar'/>".
+    							                             "</form>".
+															  "</td>
+																</tr>";
+    									                           							                      		
+    									                             $cedulaFuncionario = $row['0'];
+    								                      	}
+    							                    	}
+    						                       echo
+												     "</table>".
+												   "</div>".
+    					                            "</div>".
+    										    "</div>".
+    									     "</div>";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+										 /* --------------------------------------------------------------------------------------- */
+																			/* CUADRO DE ACCESO AL SISTEMA */
+										/* --------------------------------------------------------------------------------------- */	
+
+
+
+    			                      	if($_SESSION['nivel'] == 1 or $_SESSION['usuario'] == "administrador"){
+    										$cadenaSql="select * from usuario_sistemas where cedula = '".$cedulaFuncionario."'";
+    										$recurso=$classconec->consulta_lista($cadenaSql);
+    										$row = pg_fetch_assoc($recurso);
+
+
+    										$cadenaSql="select * from biometrico where cedula =  '".$cedulaFuncionario."'";
+    										$recurso=$classconec->consulta_lista($cadenaSql);
+    										$rowSistemas = pg_fetch_assoc($recurso);
+
+    										$cadenaConsultaTodos="SELECT id,nombre FROM archivos where tipo = 'DOCUMENTOS NORMATIVOS' ORDER BY nombre";
+    										$recursoArchivosTodos=$classconec->consulta_lista($cadenaConsultaTodos);
+    										
+    										$cadenaConsultaPosee= "select id,nombre from archivos, archivo_descarga b  where id=b.id_archivo and cedula='".$cedulaFuncionario."' and tipo= 'DOCUMENTOS NORMATIVOS' order by nombre";
+    										$recursoArchivosPosee=$classconec->consulta_lista($cadenaConsultaPosee); 	
+
+    										$cadenaConsultaTodos="SELECT id,nombre FROM archivos where tipo = 'FORMATOS INSTITUCIONALES' ORDER BY nombre";
+    										$recursoFormatoTodos=$classconec->consulta_lista($cadenaConsultaTodos);
+
+    										$cadenaConsultaPosee= "select id,nombre from archivos, archivo_descarga b  where id=b.id_archivo and cedula='".$cedulaFuncionario."' and tipo='FORMATOS INSTITUCIONALES' order by nombre";
+    										$recursoFormatoPosee=$classconec->consulta_lista($cadenaConsultaPosee); 	
+
+     										$cadenaConsultaTodos="select * from archivos where tipo='ARCHIVOS VARIOS'";
+    										$recursoArchivosVTodos=$classconec->consulta_lista($cadenaConsultaTodos); 	
+
+     										$cadenaConsultaPosee="select id,nombre from archivos, archivo_descarga b  where id=b.id_archivo and cedula='".$cedulaFuncionario."' and tipo='ARCHIVOS VARIOS' ORDER BY nombre";
+    										$recursoArchivosVPosee=$classconec->consulta_lista($cadenaConsultaPosee); 	
+
+
+
+
+
+
+
+
+
+
+
+																					
+											// ...dentro del bloque donde se muestra el panel de acceso a sistemas internos...
+											<div class="col-md-12 column">
+												<div class="panel-acceso-sistemas">
+													<div class="barra-superior-acceso" style="background:#1976d2;">
+														<span class="titulo"><i class="fa fa-file-text fa-lg"></i> Acceso al Sistema</span>
+														<span class="opciones">Opciones de Acceso <strong>(Click sobre los iconos)</strong> <i class="fa fa-long-arrow-right"></i></span>
+														<span class="iconos">
+															<i class="fa fa-cogs"></i>
+															<i class="fa fa-desktop"></i>
+															<i class="fa fa-sticky-note"></i>
+															<i class="fa fa-file"></i>
+															<i class="fa fa-files-o"></i>
+														</span>
+													</div>
+													<div class="pasos-acceso">
+														<div class="paso paso1 active"><span class="badge" style="background:#43a047;color:#fff;">1</span> Opciones Sistemas Internos</div>
+														<div class="paso paso2"><span class="badge" style="background:#1976d2;color:#fff;">2</span> Opciones Sistemas Internos</div>
+														<div class="botones-acceso">
+															<button type="button" class="btn" id="btnRegresar" style="display:none;"><i class="fa fa-arrow-left"></i> Regresar</button>
+															<button type="button" class="btn" id="btnSiguiente"><span id="txtSiguiente">Siguiente</span> <i class="fa fa-arrow-right"></i></button>
+														</div>
+													</div>
+													<form method="POST" id="modificarSistemasInternos">
+														<input name="cedula" id="cedula" type="hidden" value="<?php echo $cedulaFuncionario; ?>">
+														<?php if ($row != FALSE): ?>
+															<input name="accion" id="accion" type="hidden" value="modificarSistemasI">
+														<?php else: ?>
+															<input name="accion" id="accion" type="hidden" value="insertarSistemasI">
+														<?php endif; ?>
+
+														<!-- Paso 1 -->
+														<div id="bloquePaso1">
+															<div class="sistemas-internos-opciones">
+																<div class="opcion">SIGEBIP
+																	<div class="radios">
+																		<input type="radio" name="sigebip" value="S" <?php if($row['sigebip'] == "S"){ echo "checked";} ?>>
+																		<input type="radio" name="sigebip" value="N" <?php if(($row['sigebip'] == "N") || ($row == FALSE) || ($row['sigebip'] == null)){ echo "checked";} ?>>
+																	</div>
+																</div>
+																<div class="opcion">SIGI
+																	<div class="radios">
+																		<input type="radio" name="sigi" value="S" <?php if($row['sigi'] == "S"){ echo "checked";} ?>>
+																		<input type="radio" name="sigi" value="N" <?php if(($row['sigi'] == "N") || ($row == FALSE) || ($row['sigi'] == null)){ echo "checked";} ?>>
+																	</div>
+																</div>
+																<div class="opcion">SIGESTEC
+																	<div class="radios">
+																		<input type="radio" name="sigestec" value="S" <?php if($row['sigestec'] == "S"){ echo "checked";} ?>>
+																		<input type="radio" name="sigestec" value="N" <?php if(($row['sigestec'] == "N") || ($row == FALSE) || ($row['sigestec'] == null)){ echo "checked";} ?>>
+																	</div>
+																</div>
+																<div class="opcion">CENTINELA
+																	<div class="radios">
+																		<input type="radio" name="centinela" value="S" <?php if($row['centinela'] == "S"){ echo "checked";} ?>>
+																		<input type="radio" name="centinela" value="N" <?php if(($row['centinela'] == "N") || ($row == FALSE) || ($row['centinela'] == null)){ echo "checked";} ?>>
+																	</div>
+																</div>
+															</div>
+														</div>
+														<!-- Paso 2 -->
+														<div id="bloquePaso2" style="display:none;">
+															<div class="sistemas-internos-opciones">
+																<div class="opcion">SIGESEG
+																	<div class="radios">
+																		<input type="radio" name="sigeseg" value="S" <?php if($row['sigeseg'] == "S"){ echo "checked";} ?>>
+																		<input type="radio" name="sigeseg" value="N" <?php if(($row['sigeseg'] == "N") || ($row == FALSE) || ($row['sigeseg'] == null)){ echo "checked";} ?>>
+																	</div>
+																</div>
+																<div class="opcion">SIGECOP
+																	<div class="radios">
+																		<input type="radio" name="sigecop" value="S" <?php if($row['sigecop'] == "S"){ echo "checked";} ?>>
+																		<input type="radio" name="sigecop" value="N" <?php if(($row['sigecop'] == "N") || ($row == FALSE) || ($row['sigecop'] == null)){ echo "checked";} ?>>
+																	</div>
+																</div>
+																<div class="opcion">Calculo de Antigüedad
+																	<div class="radios">
+																		<input type="radio" name="prima_ant" value="S" <?php if($row['prima_ant'] == "S"){ echo "checked";} ?>>
+																		<input type="radio" name="prima_ant" value="N" <?php if(($row['prima_ant'] == "N") || ($row == FALSE) || ($row['prima_ant'] == null)){ echo "checked";} ?>>
+																	</div>
+																</div>
+																<div class="opcion">Validad Constancias
+																	<div class="radios">
+																		<input type="radio" name="rdp" value="S" <?php if($row['recibo'] == "S"){ echo "checked";} ?>>
+																		<input type="radio" name="rdp" value="N" <?php if(($row['recibo'] == "N") || ($row == FALSE) || ($row['recibo'] == null)){ echo "checked";} ?>>
+																	</div>
+																</div>
+															</div>
+														</div>
+													</form>
+												</div>
+											</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    								                "<div class='panel-body'>".
+    	       											"<div class='form-horizontal'>".
+    								                             /**
+    																OPCIONES PARA RECORD ASISTENCIA
+    								                             **/
+    								                             "<div id='recordAsistencia' class='fuelux'>".
+    															   	    "<div class='wizard' data-initialize='wizard' id='pestañasOpcionesSistema'>".
+    																	  "<div class='steps-container'>".
+    																	    "<ul class='steps'>".
+    																	      "<li data-step='1' class='active'>".
+    																	      		"<span class='badge'>1</span>Opciones Sistemas Internos<span class='chevron'></span>".
+    																	      "</li>".
+    																	      "<li data-step='2'>".
+    																	      		"<span class='badge'>2</span>Opciones Sistemas Internos<span class='chevron'></span>".
+    																	      "</li>".
+    																	    "</ul>".
+    																	  "</div>".
+
+    																	  "<div class='actions'>".
+    																	    "<button type='button' class='btn btn-primary btn-prev'><span class='glyphicon glyphicon-arrow-left'></span>Regresar</button>".
+    																	    "<button type='button' class='btn btn-primary btn-next' data-last='Guardar'>Siguiente<span class='glyphicon glyphicon-arrow-right'></span></button>".
+    																	  "</div>".
+
+
+    																"<form method='POST' id='modificarSistemasInternos'>".
+    							                               	    "<input name='cedula' id='cedula' type='hidden' value='".$cedulaFuncionario."'>";
+    														if ($row != FALSE) {
+    							                               echo "<input name='accion' id='accion' type='hidden' value='modificarSistemasI'>";
+    						                                }else{
+    							                               echo "<input name='accion' id='accion' type='hidden' value='insertarSistemasI'>";
+    														}
+    																 echo "<div class='step-content'>".
+    																	    "<div class='step-pane active sample-pane alert' data-step='1'>".
+    													                             "<div class='form-group'>".
+    														                                "<label class='col-md-2 control-label'>SIGEBIP </label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='sigebip' id='radio3' value='S'"; if($row['sigebip'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='sigebip' id='radio4' value='N'"; if(($row['sigebip'] == "N") or ($row == FALSE)  or ($row['sigebip'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+
+    														                                "<label class='col-md-2 control-label'>SIGI</label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='sigi' id='radio3' value='S'"; if($row['sigi'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='sigi' id='radio4' value='N'"; if(($row['sigi'] == "N") or ($row == FALSE)  or ($row['sigi'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+
+    														                                "<label class='col-md-2 control-label'>SIGESTEC</label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='sigestec' id='radio3' value='S'"; if($row['sigestec'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='sigestec' id='radio4' value='N'"; if(($row['sigestec'] == "N") or ($row == FALSE)  or ($row['sigestec'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+
+    														                                "<label class='col-md-2 control-label'>CENTINELA</label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='centinela' id='radio3' value='S'"; if($row['centinela'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='centinela' id='radio4' value='N'"; if(($row['centinela'] == "N") or ($row == FALSE)  or ($row['centinela'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+    														                             "</div>".
+    																	    "</div>".
+
+
+    																	    "<div class='step-pane sample-pane alert' data-step='2'>".
+    													                             "<div class='form-group'>".
+    															                                "<label class='col-md-2 control-label'>SIGESEG</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='sigeseg' id='radio3' value='S'"; if($row['sigeseg'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='sigeseg' id='radio4' value='N'"; if(($row['sigeseg'] == "N") or ($row == FALSE)  or ($row['sigeseg'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+
+    															                                "<label class='col-md-2 control-label'>SIGECOP</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='sigecop' id='radio3' value='S'"; if($row['sigecop'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='sigecop' id='radio4' value='N'"; if(($row['sigecop'] == "N") or ($row == FALSE)  or ($row['sigecop'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+
+    															                                "<label class='col-md-2 control-label'>Calculo de Antiguedad</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='prima_ant' id='radio3' value='S'"; if($row['prima_ant'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='prima_ant' id='radio4' value='N'"; if(($row['prima_ant'] == "N") or ($row == FALSE) or ($row['prima_ant'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+
+    															                                "<label class='col-md-2 control-label'>Validad Constancias</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='rdp' id='radio3' value='S'"; if($row['recibo'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='rdp' id='radio4' value='N'"; if(($row['recibo'] == "N") or ($row == FALSE) or ($row['recibo'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+    															                             "</div>".
+    													                             "</div>".
+
+    																	    "</div>".
+    																	  "</div>".
+    																	"</div>".
+    											                    "</form>".														
+
+    								                             /**
+    																OPCIONES PARA SISTEMAS INTERNOS
+    								                             **/
+    								                             "<div id='sistemasInternos' class='fuelux hidden'>".
+    															      "<div class='wizard' data-initialize='wizard' id='pestañasOpcionesRecord'>".
+    																	  "<div class='steps-container'>".
+    																	    "<ul class='steps'>".
+    																	      "<li data-step='1' class='active'>".
+    																	      		"<span class='badge'>1</span> Area Asistencia <span class='chevron'></span>".
+    																	      "</li>".
+    																	      "<li data-step='2'>".
+    																	      		"<span class='badge'>2</span> Area Asistencia <span class='chevron'></span>".
+    																	      "</li>".
+    																	      "<li data-step='3'>".
+    																	      		"<span class='badge'>3</span> Area Asistencia <span class='chevron'></span>".
+    																	      "</li>".
+    																	      "<li data-step='4'>".
+    																	      		"<span class='badge'>4</span> Area Asistencia <span class='chevron'></span>".
+    																	      "</li>".
+    																	    "</ul>".
+    																	  "</div>".
+
+    																	  "<div class='actions'>".
+    																	    "<button type='button' class='btn btn-primary btn-prev'><span class='glyphicon glyphicon-arrow-left'></span>Regresar</button>".
+    																	    "<button type='button' class='btn btn-primary btn-next' data-last='Guardar'>Siguiente<span class='glyphicon glyphicon-arrow-right'></span></button>".
+    																	  "</div>".
+
+    																"<form method='POST' id='modificarSistemasInternos'>".
+    							                               	    "<input name='cedula' id='cedula' type='hidden' value='".$cedulaFuncionario."'>";
+    														if ($row != FALSE) {
+    							                               echo "<input name='accion' id='accion' type='hidden' value='modificarSistemasI'>";
+    						                                }else{
+    							                               echo "<input name='accion' id='accion' type='hidden' value='insertarSistemasI'>";
+    														}
+    																 echo "<div class='step-content'>".
+    																	    "<div class='step-pane active sample-pane alert' data-step='1'>".
+    													                             "<div class='form-group'>".
+    														                                "<label class='col-md-2 control-label'>SIGEBIP </label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='sigebip' id='radio3' value='S'"; if($row['sigebip'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='sigebip' id='radio4' value='N'"; if(($row['sigebip'] == "N") or ($row == FALSE)  or ($row['sigebip'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+
+    														                                "<label class='col-md-2 control-label'>SIGI</label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='sigi' id='radio3' value='S'"; if($row['sigi'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='sigi' id='radio4' value='N'"; if(($row['sigi'] == "N") or ($row == FALSE)  or ($row['sigi'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+
+    														                                "<label class='col-md-2 control-label'>SIGESTEC</label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='sigestec' id='radio3' value='S'"; if($row['sigestec'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='sigestec' id='radio4' value='N'"; if(($row['sigestec'] == "N") or ($row == FALSE)  or ($row['sigestec'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+
+    														                                "<label class='col-md-2 control-label'>CENTINELA</label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='centinela' id='radio3' value='S'"; if($row['centinela'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='centinela' id='radio4' value='N'"; if(($row['centinela'] == "N") or ($row == FALSE)  or ($row['centinela'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+    														                             "</div>".
+    																	    "</div>".
+
+
+    																	    "<div class='step-pane sample-pane alert' data-step='2'>".
+    													                             "<div class='form-group'>".
+    															                                "<label class='col-md-2 control-label'>SIGESEG</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='sigeseg' id='radio3' value='S'"; if($row['sigeseg'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='sigeseg' id='radio4' value='N'"; if(($row['sigeseg'] == "N") or ($row == FALSE)  or ($row['sigeseg'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+
+    															                                "<label class='col-md-2 control-label'>SIGECOP</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='sigecop' id='radio3' value='S'"; if($row['sigecop'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='sigecop' id='radio4' value='N'"; if(($row['sigecop'] == "N") or ($row == FALSE)  or ($row['sigecop'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+
+    															                                "<label class='col-md-2 control-label'>Calculo de Antiguedad</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='prima_ant' id='radio3' value='S'"; if($row['prima_ant'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='prima_ant' id='radio4' value='N'"; if(($row['prima_ant'] == "N") or ($row == FALSE) or ($row['prima_ant'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+
+    															                                "<label class='col-md-2 control-label'>Validad Constancias</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='rdp' id='radio3' value='S'"; if($row['recibo'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='rdp' id='radio4' value='N'"; if(($row['recibo'] == "N") or ($row == FALSE) or ($row['recibo'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+    															                             "</div>".
+    													                             "</div>".
+
+    																	    "</div>".
+    																	  "</div>".
+    																	"</div>".
+    											                    "</form>".				
+																	
+																	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+																	
+
+    								                             /**
+    																OPCIONES PARA SISTEMAS INTERNOS
+    								                             **/
+    								                             "<div id='sistemasInternos' class='fuelux hidden'>".
+    															      "<div class='wizard' data-initialize='wizard' id='pestañasOpcionesRecord'>".
+    																	  "<div class='steps-container'>".
+    																	    "<ul class='steps'>".
+    																	      "<li data-step='1' class='active'>".
+    																	      		"<span class='badge'>1</span> Area Asistencia <span class='chevron'></span>".
+    																	      "</li>".
+    																	      "<li data-step='2'>".
+    																	      		"<span class='badge'>2</span> Area Asistencia <span class='chevron'></span>".
+    																	      "</li>".
+    																	      "<li data-step='3'>".
+    																	      		"<span class='badge'>3</span> Area Asistencia <span class='chevron'></span>".
+    																	      "</li>".
+    																	      "<li data-step='4'>".
+    																	      		"<span class='badge'>4</span> Area Asistencia <span class='chevron'></span>".
+    																	      "</li>".
+    																	    "</ul>".
+    																	  "</div>".
+
+    																	  "<div class='actions'>".
+    																	    "<button type='button' class='btn btn-primary btn-prev'><span class='glyphicon glyphicon-arrow-left'></span>Regresar</button>".
+    																	    "<button type='button' class='btn btn-primary btn-next' data-last='Guardar'>Siguiente<span class='glyphicon glyphicon-arrow-right'></span></button>".
+    																	  "</div>".
+
+    																"<form method='POST' id='modificarSistemasInternos'>".
+    							                               	    "<input name='cedula' id='cedula' type='hidden' value='".$cedulaFuncionario."'>";
+    														if ($row != FALSE) {
+    							                               echo "<input name='accion' id='accion' type='hidden' value='modificarSistemasI'>";
+    						                                }else{
+    							                               echo "<input name='accion' id='accion' type='hidden' value='insertarSistemasI'>";
+    														}
+    																 echo "<div class='step-content'>".
+    																	    "<div class='step-pane active sample-pane alert' data-step='1'>".
+    													                             "<div class='form-group'>".
+    														                                "<label class='col-md-2 control-label'>SIGEBIP </label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='sigebip' id='radio3' value='S'"; if($row['sigebip'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='sigebip' id='radio4' value='N'"; if(($row['sigebip'] == "N") or ($row == FALSE)  or ($row['sigebip'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+
+    														                                "<label class='col-md-2 control-label'>SIGI</label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='sigi' id='radio3' value='S'"; if($row['sigi'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='sigi' id='radio4' value='N'"; if(($row['sigi'] == "N") or ($row == FALSE)  or ($row['sigi'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+
+    														                                "<label class='col-md-2 control-label'>SIGESTEC</label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='sigestec' id='radio3' value='S'"; if($row['sigestec'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='sigestec' id='radio4' value='N'"; if(($row['sigestec'] == "N") or ($row == FALSE)  or ($row['sigestec'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+
+    														                                "<label class='col-md-2 control-label'>CENTINELA</label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='centinela' id='radio3' value='S'"; if($row['centinela'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='centinela' id='radio4' value='N'"; if(($row['centinela'] == "N") or ($row == FALSE)  or ($row['centinela'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+    														                             "</div>".
+    																	    "</div>".
+
+
+    																	    "<div class='step-pane sample-pane alert' data-step='2'>".
+    													                             "<div class='form-group'>".
+    															                                "<label class='col-md-2 control-label'>SIGESEG</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='sigeseg' id='radio3' value='S'"; if($row['sigeseg'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='sigeseg' id='radio4' value='N'"; if(($row['sigeseg'] == "N") or ($row == FALSE)  or ($row['sigeseg'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+
+    															                                "<label class='col-md-2 control-label'>SIGECOP</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='sigecop' id='radio3' value='S'"; if($row['sigecop'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='sigecop' id='radio4' value='N'"; if(($row['sigecop'] == "N") or ($row == FALSE)  or ($row['sigecop'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+
+    															                                "<label class='col-md-2 control-label'>Calculo de Antiguedad</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='prima_ant' id='radio3' value='S'"; if($row['prima_ant'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='prima_ant' id='radio4' value='N'"; if(($row['prima_ant'] == "N") or ($row == FALSE) or ($row['prima_ant'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+
+    															                                "<label class='col-md-2 control-label'>Validad Constancias</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='rdp' id='radio3' value='S'"; if($row['recibo'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='rdp' id='radio4' value='N'"; if(($row['recibo'] == "N") or ($row == FALSE) or ($row['recibo'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+    															                             "</div>".
+    													                             "</div>".
+
+    																	    "</div>".
+    																	  "</div>".
+    																	"</div>".
+    											                    "</form>".														
+
+    								                             /**
+    																OPCIONES PARA SISTEMAS INTERNOS
+    								                             **/
+    								                             "<div id='sistemasInternos' class='fuelux hidden'>".
+    															      "<div class='wizard' data-initialize='wizard' id='pestañasOpcionesRecord'>".
+    																	  "<div class='steps-container'>".
+    																	    "<ul class='steps'>".
+    																	      "<li data-step='1' class='active'>".
+    																	      		"<span class='badge'>1</span> Area Asistencia <span class='chevron'></span>".
+    																	      "</li>".
+    																	      "<li data-step='2'>".
+    																	      		"<span class='badge'>2</span> Area Asistencia <span class='chevron'></span>".
+    																	      "</li>".
+    																	      "<li data-step='3'>".
+    																	      		"<span class='badge'>3</span> Area Asistencia <span class='chevron'></span>".
+    																	      "</li>".
+    																	      "<li data-step='4'>".
+    																	      		"<span class='badge'>4</span> Area Asistencia <span class='chevron'></span>".
+    																	      "</li>".
+    																	    "</ul>".
+    																	  "</div>".
+
+    																	  "<div class='actions'>".
+    																	    "<button type='button' class='btn btn-primary btn-prev'><span class='glyphicon glyphicon-arrow-left'></span>Regresar</button>".
+    																	    "<button type='button' class='btn btn-primary btn-next' data-last='Guardar'>Siguiente<span class='glyphicon glyphicon-arrow-right'></span></button>".
+    																	  "</div>".
+
+    																"<form method='POST' id='modificarSistemasInternos'>".
+    							                               	    "<input name='cedula' id='cedula' type='hidden' value='".$cedulaFuncionario."'>";
+    														if ($row != FALSE) {
+    							                               echo "<input name='accion' id='accion' type='hidden' value='modificarSistemasI'>";
+    						                                }else{
+    							                               echo "<input name='accion' id='accion' type='hidden' value='insertarSistemasI'>";
+    														}
+    																 echo "<div class='step-content'>".
+    																	    "<div class='step-pane active sample-pane alert' data-step='1'>".
+    													                             "<div class='form-group'>".
+    														                                "<label class='col-md-2 control-label'>SIGEBIP </label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='sigebip' id='radio3' value='S'"; if($row['sigebip'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='sigebip' id='radio4' value='N'"; if(($row['sigebip'] == "N") or ($row == FALSE)  or ($row['sigebip'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+
+    														                                "<label class='col-md-2 control-label'>SIGI</label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='sigi' id='radio3' value='S'"; if($row['sigi'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='sigi' id='radio4' value='N'"; if(($row['sigi'] == "N") or ($row == FALSE)  or ($row['sigi'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+
+    														                                "<label class='col-md-2 control-label'>SIGESTEC</label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='sigestec' id='radio3' value='S'"; if($row['sigestec'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='sigestec' id='radio4' value='N'"; if(($row['sigestec'] == "N") or ($row == FALSE)  or ($row['sigestec'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+
+    														                                "<label class='col-md-2 control-label'>CENTINELA</label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='centinela' id='radio3' value='S'"; if($row['centinela'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='centinela' id='radio4' value='N'"; if(($row['centinela'] == "N") or ($row == FALSE)  or ($row['centinela'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+    														                             "</div>".
+    																	    "</div>".
+
+
+    																	    "<div class='step-pane sample-pane alert' data-step='2'>".
+    													                             "<div class='form-group'>".
+    															                                "<label class='col-md-2 control-label'>SIGESEG</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='sigeseg' id='radio3' value='S'"; if($row['sigeseg'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='sigeseg' id='radio4' value='N'"; if(($row['sigeseg'] == "N") or ($row == FALSE)  or ($row['sigeseg'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+
+    															                                "<label class='col-md-2 control-label'>SIGECOP</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='sigecop' id='radio3' value='S'"; if($row['sigecop'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='sigecop' id='radio4' value='N'"; if(($row['sigecop'] == "N") or ($row == FALSE)  or ($row['sigecop'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+
+    															                                "<label class='col-md-2 control-label'>Calculo de Antiguedad</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='prima_ant' id='radio3' value='S'"; if($row['prima_ant'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='prima_ant' id='radio4' value='N'"; if(($row['prima_ant'] == "N") or ($row == FALSE) or ($row['prima_ant'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+
+    															                                "<label class='col-md-2 control-label'>Validad Constancias</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='rdp' id='radio3' value='S'"; if($row['recibo'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='rdp' id='radio4' value='N'"; if(($row['recibo'] == "N") or ($row == FALSE) or ($row['recibo'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+    															                             "</div>".
+    													                             "</div>".
+
+    																	    "</div>".
+    																	  "</div>".
+    																	"</div>".
+    											                    "</form>".														
+
+    								                             /**
+    																OPCIONES PARA SISTEMAS INTERNOS
+    								                             **/
+    								                             "<div id='sistemasInternos' class='fuelux hidden'>".
+    															      "<div class='wizard' data-initialize='wizard' id='pestañasOpcionesRecord'>".
+    																	  "<div class='steps-container'>".
+    																	    "<ul class='steps'>".
+    																	      "<li data-step='1' class='active'>".
+    																	      		"<span class='badge'>1</span> Area Asistencia <span class='chevron'></span>".
+    																	      "</li>".
+    																	      "<li data-step='2'>".
+    																	      		"<span class='badge'>2</span> Area Asistencia <span class='chevron'></span>".
+    																	      "</li>".
+    																	      "<li data-step='3'>".
+    																	      		"<span class='badge'>3</span> Area Asistencia <span class='chevron'></span>".
+    																	      "</li>".
+    																	      "<li data-step='4'>".
+    																	      		"<span class='badge'>4</span> Area Asistencia <span class='chevron'></span>".
+    																	      "</li>".
+    																	    "</ul>".
+    																	  "</div>".
+
+    																	  "<div class='actions'>".
+    																	    "<button type='button' class='btn btn-primary btn-prev'><span class='glyphicon glyphicon-arrow-left'></span>Regresar</button>".
+    																	    "<button type='button' class='btn btn-primary btn-next' data-last='Guardar'>Siguiente<span class='glyphicon glyphicon-arrow-right'></span></button>".
+    																	  "</div>".
+
+    																"<form method='POST' id='modificarSistemasInternos'>".
+    							                               	    "<input name='cedula' id='cedula' type='hidden' value='".$cedulaFuncionario."'>";
+    														if ($row != FALSE) {
+    							                               echo "<input name='accion' id='accion' type='hidden' value='modificarSistemasI'>";
+    						                                }else{
+    							                               echo "<input name='accion' id='accion' type='hidden' value='insertarSistemasI'>";
+    														}
+    																 echo "<div class='step-content'>".
+    																	    "<div class='step-pane active sample-pane alert' data-step='1'>".
+    													                             "<div class='form-group'>".
+    														                                "<label class='col-md-2 control-label'>SIGEBIP </label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='sigebip' id='radio3' value='S'"; if($row['sigebip'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='sigebip' id='radio4' value='N'"; if(($row['sigebip'] == "N") or ($row == FALSE)  or ($row['sigebip'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+
+    														                                "<label class='col-md-2 control-label'>SIGI</label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='sigi' id='radio3' value='S'"; if($row['sigi'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='sigi' id='radio4' value='N'"; if(($row['sigi'] == "N") or ($row == FALSE)  or ($row['sigi'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+
+    														                                "<label class='col-md-2 control-label'>SIGESTEC</label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='sigestec' id='radio3' value='S'"; if($row['sigestec'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='sigestec' id='radio4' value='N'"; if(($row['sigestec'] == "N") or ($row == FALSE)  or ($row['sigestec'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+
+    														                                "<label class='col-md-2 control-label'>CENTINELA</label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='centinela' id='radio3' value='S'"; if($row['centinela'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='centinela' id='radio4' value='N'"; if(($row['centinela'] == "N") or ($row == FALSE)  or ($row['centinela'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+    														                             "</div>".
+    																	    "</div>".
+
+
+    																	    "<div class='step-pane sample-pane alert' data-step='2'>".
+    													                             "<div class='form-group'>".
+    															                                "<label class='col-md-2 control-label'>SIGESEG</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='sigeseg' id='radio3' value='S'"; if($row['sigeseg'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='sigeseg' id='radio4' value='N'"; if(($row['sigeseg'] == "N") or ($row == FALSE)  or ($row['sigeseg'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+
+    															                                "<label class='col-md-2 control-label'>SIGECOP</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='sigecop' id='radio3' value='S'"; if($row['sigecop'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='sigecop' id='radio4' value='N'"; if(($row['sigecop'] == "N") or ($row == FALSE)  or ($row['sigecop'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+
+    															                                "<label class='col-md-2 control-label'>Calculo de Antiguedad</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='prima_ant' id='radio3' value='S'"; if($row['prima_ant'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='prima_ant' id='radio4' value='N'"; if(($row['prima_ant'] == "N") or ($row == FALSE) or ($row['prima_ant'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+
+    															                                "<label class='col-md-2 control-label'>Validad Constancias</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='rdp' id='radio3' value='S'"; if($row['recibo'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='rdp' id='radio4' value='N'"; if(($row['recibo'] == "N") or ($row == FALSE) or ($row['recibo'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+    															                             "</div>".
+    													                             "</div>".
+
+    																	    "</div>".
+    																	  "</div>".
+    																	"</div>".
+    											                    "</form>".														
+
+    								                             /**
+    																OPCIONES PARA SISTEMAS INTERNOS
+    								                             **/
+    								                             "<div id='sistemasInternos' class='fuelux hidden'>".
+    															      "<div class='wizard' data-initialize='wizard' id='pestañasOpcionesRecord'>".
+    																	  "<div class='steps-container'>".
+    																	    "<ul class='steps'>".
+    																	      "<li data-step='1' class='active'>".
+    																	      		"<span class='badge'>1</span> Area Asistencia <span class='chevron'></span>".
+    																	      "</li>".
+    																	      "<li data-step='2'>".
+    																	      		"<span class='badge'>2</span> Area Asistencia <span class='chevron'></span>".
+    																	      "</li>".
+    																	      "<li data-step='3'>".
+    																	      		"<span class='badge'>3</span> Area Asistencia <span class='chevron'></span>".
+    																	      "</li>".
+    																	      "<li data-step='4'>".
+    																	      		"<span class='badge'>4</span> Area Asistencia <span class='chevron'></span>".
+    																	      "</li>".
+    																	    "</ul>".
+    																	  "</div>".
+
+    																	  "<div class='actions'>".
+    																	    "<button type='button' class='btn btn-primary btn-prev'><span class='glyphicon glyphicon-arrow-left'></span>Regresar</button>".
+    																	    "<button type='button' class='btn btn-primary btn-next' data-last='Guardar'>Siguiente<span class='glyphicon glyphicon-arrow-right'></span></button>".
+    																	  "</div>".
+
+    																"<form method='POST' id='modificarSistemasInternos'>".
+    							                               	    "<input name='cedula' id='cedula' type='hidden' value='".$cedulaFuncionario."'>";
+    														if ($row != FALSE) {
+    							                               echo "<input name='accion' id='accion' type='hidden' value='modificarSistemasI'>";
+    						                                }else{
+    							                               echo "<input name='accion' id='accion' type='hidden' value='insertarSistemasI'>";
+    														}
+    																 echo "<div class='step-content'>".
+    																	    "<div class='step-pane active sample-pane alert' data-step='1'>".
+    													                             "<div class='form-group'>".
+    														                                "<label class='col-md-2 control-label'>SIGEBIP </label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='sigebip' id='radio3' value='S'"; if($row['sigebip'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='sigebip' id='radio4' value='N'"; if(($row['sigebip'] == "N") or ($row == FALSE)  or ($row['sigebip'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+
+    														                                "<label class='col-md-2 control-label'>SIGI</label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='sigi' id='radio3' value='S'"; if($row['sigi'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='sigi' id='radio4' value='N'"; if(($row['sigi'] == "N") or ($row == FALSE)  or ($row['sigi'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+
+    														                                "<label class='col-md-2 control-label'>SIGESTEC</label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='sigestec' id='radio3' value='S'"; if($row['sigestec'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='sigestec' id='radio4' value='N'"; if(($row['sigestec'] == "N") or ($row == FALSE)  or ($row['sigestec'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+
+    														                                "<label class='col-md-2 control-label'>CENTINELA</label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='centinela' id='radio3' value='S'"; if($row['centinela'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='centinela' id='radio4' value='N'"; if(($row['centinela'] == "N") or ($row == FALSE)  or ($row['centinela'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+    														                             "</div>".
+    																	    "</div>".
+
+
+    																	    "<div class='step-pane sample-pane alert' data-step='2'>".
+    													                             "<div class='form-group'>".
+    															                                "<label class='col-md-2 control-label'>SIGESEG</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='sigeseg' id='radio3' value='S'"; if($row['sigeseg'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='sigeseg' id='radio4' value='N'"; if(($row['sigeseg'] == "N") or ($row == FALSE)  or ($row['sigeseg'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+
+    															                                "<label class='col-md-2 control-label'>SIGECOP</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='sigecop' id='radio3' value='S'"; if($row['sigecop'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='sigecop' id='radio4' value='N'"; if(($row['sigecop'] == "N") or ($row == FALSE)  or ($row['sigecop'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+
+    															                                "<label class='col-md-2 control-label'>Calculo de Antiguedad</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='prima_ant' id='radio3' value='S'"; if($row['prima_ant'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='prima_ant' id='radio4' value='N'"; if(($row['prima_ant'] == "N") or ($row == FALSE) or ($row['prima_ant'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+
+    															                                "<label class='col-md-2 control-label'>Validad Constancias</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='rdp' id='radio3' value='S'"; if($row['recibo'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='rdp' id='radio4' value='N'"; if(($row['recibo'] == "N") or ($row == FALSE) or ($row['recibo'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+    															                             "</div>".
+    													                             "</div>".
+
+    																	    "</div>".
+    																	  "</div>".
+    																	"</div>".
+    											                    "</form>".														
+
+    								                             /**
+    																OPCIONES PARA SISTEMAS INTERNOS
+    								                             **/
+    								                             "<div id='sistemasInternos' class='fuelux hidden'>".
+    															      "<div class='wizard' data-initialize='wizard' id='pestañasOpcionesRecord'>".
+    																	  "<div class='steps-container'>".
+    																	    "<ul class='steps'>".
+    																	      "<li data-step='1' class='active'>".
+    																	      		"<span class='badge'>1</span> Area Asistencia <span class='chevron'></span>".
+    																	      "</li>".
+    																	      "<li data-step='2'>".
+    																	      		"<span class='badge'>2</span> Area Asistencia <span class='chevron'></span>".
+    																	      "</li>".
+    																	      "<li data-step='3'>".
+    																	      		"<span class='badge'>3</span> Area Asistencia <span class='chevron'></span>".
+    																	      "</li>".
+    																	      "<li data-step='4'>".
+    																	      		"<span class='badge'>4</span> Area Asistencia <span class='chevron'></span>".
+    																	      "</li>".
+    																	    "</ul>".
+    																	  "</div>".
+
+    																	  "<div class='actions'>".
+    																	    "<button type='button' class='btn btn-primary btn-prev'><span class='glyphicon glyphicon-arrow-left'></span>Regresar</button>".
+    																	    "<button type='button' class='btn btn-primary btn-next' data-last='Guardar'>Siguiente<span class='glyphicon glyphicon-arrow-right'></span></button>".
+    																	  "</div>".
+
+    																"<form method='POST' id='modificarSistemasInternos'>".
+    							                               	    "<input name='cedula' id='cedula' type='hidden' value='".$cedulaFuncionario."'>";
+    														if ($row != FALSE) {
+    							                               echo "<input name='accion' id='accion' type='hidden' value='modificarSistemasI'>";
+    						                                }else{
+    							                               echo "<input name='accion' id='accion' type='hidden' value='insertarSistemasI'>";
+    														}
+    																 echo "<div class='step-content'>".
+    																	    "<div class='step-pane active sample-pane alert' data-step='1'>".
+    													                             "<div class='form-group'>".
+    														                                "<label class='col-md-2 control-label'>SIGEBIP </label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='sigebip' id='radio3' value='S'"; if($row['sigebip'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='sigebip' id='radio4' value='N'"; if(($row['sigebip'] == "N") or ($row == FALSE)  or ($row['sigebip'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+
+    														                                "<label class='col-md-2 control-label'>SIGI</label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='sigi' id='radio3' value='S'"; if($row['sigi'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='sigi' id='radio4' value='N'"; if(($row['sigi'] == "N") or ($row == FALSE)  or ($row['sigi'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+
+    														                                "<label class='col-md-2 control-label'>SIGESTEC</label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='sigestec' id='radio3' value='S'"; if($row['sigestec'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='sigestec' id='radio4' value='N'"; if(($row['sigestec'] == "N") or ($row == FALSE)  or ($row['sigestec'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+
+    														                                "<label class='col-md-2 control-label'>CENTINELA</label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='centinela' id='radio3' value='S'"; if($row['centinela'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='centinela' id='radio4' value='N'"; if(($row['centinela'] == "N") or ($row == FALSE)  or ($row['centinela'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+    														                             "</div>".
+    																	    "</div>".
+
+
+    																	    "<div class='step-pane sample-pane alert' data-step='2'>".
+    													                             "<div class='form-group'>".
+    															                                "<label class='col-md-2 control-label'>SIGESEG</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='sigeseg' id='radio3' value='S'"; if($row['sigeseg'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='sigeseg' id='radio4' value='N'"; if(($row['sigeseg'] == "N") or ($row == FALSE)  or ($row['sigeseg'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+
+    															                                "<label class='col-md-2 control-label'>SIGECOP</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='sigecop' id='radio3' value='S'"; if($row['sigecop'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='sigecop' id='radio4' value='N'"; if(($row['sigecop'] == "N") or ($row == FALSE)  or ($row['sigecop'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+
+    															                                "<label class='col-md-2 control-label'>Calculo de Antiguedad</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='prima_ant' id='radio3' value='S'"; if($row['prima_ant'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='prima_ant' id='radio4' value='N'"; if(($row['prima_ant'] == "N") or ($row == FALSE) or ($row['prima_ant'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+
+    															                                "<label class='col-md-2 control-label'>Validad Constancias</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='rdp' id='radio3' value='S'"; if($row['recibo'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='rdp' id='radio4' value='N'"; if(($row['recibo'] == "N") or ($row == FALSE) or ($row['recibo'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+    															                             "</div>".
+    													                             "</div>".
+
+    																	    "</div>".
+    																	  "</div>".
+    																	"</div>".
+    											                    "</form>".														
+
+    								                             /**
+    																OPCIONES PARA SISTEMAS INTERNOS
+    								                             **/
+    								                             "<div id='sistemasInternos' class='fuelux hidden'>".
+    															      "<div class='wizard' data-initialize='wizard' id='pestañasOpcionesRecord'>".
+    																	  "<div class='steps-container'>".
+    																	    "<ul class='steps'>".
+    																	      "<li data-step='1' class='active'>".
+    																	      		"<span class='badge'>1</span> Area Asistencia <span class='chevron'></span>".
+    																	      "</li>".
+    																	      "<li data-step='2'>".
+    																	      		"<span class='badge'>2</span> Area Asistencia <span class='chevron'></span>".
+    																	      "</li>".
+    																	      "<li data-step='3'>".
+    																	      		"<span class='badge'>3</span> Area Asistencia <span class='chevron'></span>".
+    																	      "</li>".
+    																	      "<li data-step='4'>".
+    																	      		"<span class='badge'>4</span> Area Asistencia <span class='chevron'></span>".
+    																	      "</li>".
+    																	    "</ul>".
+    																	  "</div>".
+
+    																	  "<div class='actions'>".
+    																	    "<button type='button' class='btn btn-primary btn-prev'><span class='glyphicon glyphicon-arrow-left'></span>Regresar</button>".
+    																	    "<button type='button' class='btn btn-primary btn-next' data-last='Guardar'>Siguiente<span class='glyphicon glyphicon-arrow-right'></span></button>".
+    																	  "</div>".
+
+    																"<form method='POST' id='modificarSistemasInternos'>".
+    							                               	    "<input name='cedula' id='cedula' type='hidden' value='".$cedulaFuncionario."'>";
+    														if ($row != FALSE) {
+    							                               echo "<input name='accion' id='accion' type='hidden' value='modificarSistemasI'>";
+    						                                }else{
+    							                               echo "<input name='accion' id='accion' type='hidden' value='insertarSistemasI'>";
+    														}
+    																 echo "<div class='step-content'>".
+    																	    "<div class='step-pane active sample-pane alert' data-step='1'>".
+    													                             "<div class='form-group'>".
+    														                                "<label class='col-md-2 control-label'>SIGEBIP </label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='sigebip' id='radio3' value='S'"; if($row['sigebip'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='sigebip' id='radio4' value='N'"; if(($row['sigebip'] == "N") or ($row == FALSE)  or ($row['sigebip'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+
+    														                                "<label class='col-md-2 control-label'>SIGI</label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='sigi' id='radio3' value='S'"; if($row['sigi'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='sigi' id='radio4' value='N'"; if(($row['sigi'] == "N") or ($row == FALSE)  or ($row['sigi'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+
+    														                                "<label class='col-md-2 control-label'>SIGESTEC</label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='sigestec' id='radio3' value='S'"; if($row['sigestec'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='sigestec' id='radio4' value='N'"; if(($row['sigestec'] == "N") or ($row == FALSE)  or ($row['sigestec'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+
+    														                                "<label class='col-md-2 control-label'>CENTINELA</label>".
+    														                                "<div class='col-md-1'>".
+    																                            "<div class='radio radio-success radio-inline'>".
+    																                                "<input type='radio' name='centinela' id='radio3' value='S'"; if($row['centinela'] == "S"){ echo "checked";} echo">".
+    																                                "<label for='radio3'>".
+    																                                "</label>".
+    																                            "</div>".
+    																                            "<div class='radio radio-danger radio-inline'>".
+    																                               "<input type='radio' name='centinela' id='radio4' value='N'"; if(($row['centinela'] == "N") or ($row == FALSE)  or ($row['centinela'] == null)){ echo "checked";} echo">".
+    																                               "<label for='radio4'>".
+    																                                "</label>".
+    																                            "</div>".
+    															                            "</div>".
+    														                             "</div>".
+    																	    "</div>".
+
+
+    																	    "<div class='step-pane sample-pane alert' data-step='2'>".
+    													                             "<div class='form-group'>".
+    															                                "<label class='col-md-2 control-label'>SIGESEG</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='sigeseg' id='radio3' value='S'"; if($row['sigeseg'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='sigeseg' id='radio4' value='N'"; if(($row['sigeseg'] == "N") or ($row == FALSE)  or ($row['sigeseg'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+
+    															                                "<label class='col-md-2 control-label'>SIGECOP</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='sigecop' id='radio3' value='S'"; if($row['sigecop'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='sigecop' id='radio4' value='N'"; if(($row['sigecop'] == "N") or ($row == FALSE)  or ($row['sigecop'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+
+    															                                "<label class='col-md-2 control-label'>Calculo de Antiguedad</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='prima_ant' id='radio3' value='S'"; if($row['prima_ant'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='prima_ant' id='radio4' value='N'"; if(($row['prima_ant'] == "N") or ($row == FALSE) or ($row['prima_ant'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+
+    															                                "<label class='col-md-2 control-label'>Validad Constancias</label>".
+    															                                "<div class='col-md-1'>".
+    																	                            "<div class='radio radio-success radio-inline'>".
+    																	                                "<input type='radio' name='rdp' id='radio3' value='S'"; if($row['recibo'] == "S"){ echo "checked";} echo">".
+    																	                                "<label for='radio3'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																	                            "<div class='radio radio-danger radio-inline'>".
+    																	                               "<input type='radio' name='rdp' id='radio4' value='N'"; if(($row['recibo'] == "N") or ($row == FALSE) or ($row['recibo'] == null)){ echo "checked";} echo">".
+    																	                               "<label for='radio4'>".
+    																	                                "</label>".
+    																	                            "</div>".
+    																                            "</div>".
+    															                             "</div>".
+    													                             "</div>".
+
+    																	    "</div>".
+    																	  "</div>".
+    																	"</div>".
+    											                    "</form>".														
+
+    								                             /**
+    																OPCIONES PARA DOCUMENTOS INTERNOS
+    								                             **/
+    								                             "<div id='docInternos' class='hidden'>".
+    										                            "<form method='POST'>".
+    											                            "<input type='hidden' name='cedula' id='cedula' value='".$cedulaFuncionario."'>".
+    											                            "<div class='form-group'>".
+    											                                "<label class='col-md-3 control-label'>Archivos para ser Habilitados<br>(Darle Vista del Archivo) <i class='fa fa-list-ol fa-lg'></i></label>".
+    											                                "<div class='col-md-5'>";
+    											                                $inhabilitarBtnArchivos = 0;
+    											                                if( (pg_num_rows($recursoArchivosPosee)) != (pg_num_rows($recursoArchivosTodos)) ){
+    											                                	$inhabilitarBtnArchivos++;
+    																                echo "<select id='archivosTodos' name='archivosTodos' class='selectpicker' data-live-search='true' data-size='5' data-width='440' data-style='btn-success' data-dropup-auto='true'>";
+    																				while ($combo2=pg_fetch_array($recursoArchivosTodos)){	
+    																					$usua_intra="SELECT id_archivo FROM archivo_descarga where id_archivo = '".$combo2['0']."' and cedula = '".$cedulaFuncionario."'"; 
+    																					$clas_usua_intra=$classconec->consulta_lista($usua_intra);
+    																					$res_clas_usua_intra=pg_num_rows($clas_usua_intra);								
+    																					if ($res_clas_usua_intra == 0){
+    																						echo "<option value='".$combo2['0']."'>".substr($combo2['1'], 0, 78)."</option>'";
+    																					} 
+    																				}							
+    											                                }
+    											                                if( (pg_num_rows($recursoArchivosPosee)) == (pg_num_rows($recursoArchivosTodos)) ){
+    																	            $inhabilitarBtnArchivos--;
+    																                echo "<select id='archivosTodos' name='archivosTodos' class='selectpicker' data-live-search='true' data-size='5' data-width='440' data-style='btn-danger' data-dropup-auto='true' disabled>".
+    																				     "<option value='nan'>No posee Archivos para Habilitar</option>'";
+    											                                }
+    																             echo "</select>".
+    												                            "</div>".
+
+    											                                "<div class='col-md-2'>".
+    																				"<button type='submit' name='accion' id='accion' value='habilitarArchivo' class='btn btn-default' "; if($inhabilitarBtnArchivos < 0){ echo "disabled";}echo ">".
+    																				  "<i class='fa fa-check-circle lg text-success'></i> Habilitar Seleccionado".
+    																				"</button>".
+    												                            "</div>".
+    											                                "<div class='col-md-2'>".
+    																				"<button type='submit' name='accion' id='accion' value='habilitarTodosArchivo' class='btn btn-default' "; if($inhabilitarBtnArchivos < 0){ echo "disabled";}echo ">".
+    																				  "<i class='fa fa-bars lg text-primary'></i> Habilitar Todos".
+    																				"</button>".
+    												                            "</div>".
+    											                            "</div>".
+    										                            "</form>".
+
+    										                            "<form method='POST'>".
+    											                            "<input type='hidden' name='cedula' id='cedula' value='".$cedulaFuncionario."'>".
+    											                            "<div class='form-group'>".
+    											                                "<label class='col-md-3 control-label'>Archivos a Inhabilitar<br>(Quitarle Vista del Archivo) <i class='fa fa-list fa-lg'></i></label>".
+    											                                "<div class='col-md-5'>";
+    																			$inhabilitarBtnArchivos = 0;
+    											                                if( pg_num_rows($recursoArchivosPosee) > 0 ){
+    																				 $inhabilitarBtnArchivos++;
+    																	             echo "<select id='archivosQuePosee' name='archivosQuePosee' class='selectpicker' data-live-search='true' data-size='5' data-width='440' data-style='btn-success' data-dropup-auto='true'>";
+    																		 		 while ($combo2=pg_fetch_array($recursoArchivosPosee)){
+    																					 echo "<option value='".$combo2['0']."'>".substr($combo2['1'], 0, 78)."</option>'";
+    																				 } 
+    											                                }else{
+    																				 $inhabilitarBtnArchivos--;
+    																	             echo "<select id='archivosQuePosee' name='archivosQuePosee' class='selectpicker' data-live-search='true' data-size='5' data-width='440' data-style='btn-danger' data-dropup-auto='true' disabled>".
+    																				      "<option value='nan'>No posee Archivos para Inhabilitar</option>'";
+    											                                }
+    																             echo "</select>".
+    												                            "</div>".
+
+    											                                "<div class='col-md-2'>".
+    																				"<button type='submit' name='accion' id='accion' value='inhabilitarArchivo' class='btn btn-default' "; if($inhabilitarBtnArchivos < 0) {echo "disabled";} echo ">".
+    																				  "<i class='fa fa-times-circle lg text-warning'></i> Inhabilitar Seleccionado".
+    																				"</button>".
+    												                            "</div>".
+    											                                "<div class='col-md-2'>".
+    																				"<button type='submit' name='accion' id='accion' value='inhabilitarTodos' class='btn btn-default' "; if($inhabilitarBtnArchivos < 0){ echo "disabled";}echo ">".
+    																				  "<i class='fa fa-bars lg text-danger'></i> Inhabilitar Todos".
+    																				"</button>".
+    												                            "</div>".
+    											                            "</div>".
+    											                            "<input type='hidden' name='tipoDoc' id='tipoDoc' value='DOCUMENTOS NORMATIVOS'>".
+    										                            "</form>".
+    								                            "</div>".
+
+    								                             /**
+    																OPCIONES PARA FORMATOS INSTITUCIONALES
+    								                             **/
+    								                             "<div id='formInstitucionales' class='hidden'>".
+    										                            "<form method='POST'>".
+    											                            "<input type='hidden' name='cedula' id='cedula' value='".$cedulaFuncionario."'>".
+    											                            "<div class='form-group'>".
+    											                                "<label class='col-md-3 control-label'>Formatos para ser Habilitados<br>(Darle Vista del Archivo) <i class='fa fa-list-ol fa-lg'></i></label>".
+    											                                "<div class='col-md-5'>";
+    																			$inhabilitarBtnFormatos = 0;
+    											                                if( (pg_num_rows($recursoFormatoPosee)) != (pg_num_rows($recursoFormatoTodos)) ){
+    																				$inhabilitarBtnFormatos++;
+    																                echo "<select id='archivosTodos' name='archivosTodos' class='selectpicker' data-live-search='true' data-size='5' data-width='440' data-style='btn-success' data-dropup-auto='true'>";
+    																				while ($combo2=pg_fetch_array($recursoFormatoTodos)){	            
+    																					$usua_intra="SELECT id_archivo FROM archivo_descarga where id_archivo = '".$combo2['0']."' and cedula = '".$cedulaFuncionario."'"; 
+    																					$clas_usua_intra=$classconec->consulta_lista($usua_intra);
+    																					$res_clas_usua_intra=pg_num_rows($clas_usua_intra);								
+    																					if ($res_clas_usua_intra == 0){		 
+    																						print '<option value="'.$combo2['0'].'">  '.substr($combo2['1'] , 0, 78).'</option>';
+    																					} 
+    																				}							
+    											                                }
+    											                                if( (pg_num_rows($recursoFormatoPosee)) == (pg_num_rows($recursoFormatoTodos)) ){
+    																				$inhabilitarBtnFormatos--;
+    																                echo "<select id='archivosTodos' name='archivosTodos' class='selectpicker' data-live-search='true' data-size='5' data-width='440' data-style='btn-danger' data-dropup-auto='true' disabled>".
+    																				     "<option value=''>No posee Formatos para Habilitar</option>'";
+    											                                }
+    																             echo "</select>".
+    												                            "</div>".
+
+    											                                "<div class='col-md-2'>".
+    																				"<button type='submit' name='accion' id='accion' value='habilitarArchivo' class='btn btn-default' "; if($inhabilitarBtnFormatos < 0){echo "disabled";} echo ">".
+    																				  "<i class='fa fa-check-circle lg text-success'></i> Habilitar Seleccionado".
+    																				"</button>".
+    												                            "</div>".
+    											                                "<div class='col-md-2'>".
+    																				"<button type='submit' name='accion' id='accion' value='habilitarTodosFormatos' class='btn btn-default' "; if($inhabilitarBtnFormatos < 0){ echo "disabled";}echo ">".
+    																				  "<i class='fa fa-bars lg text-primary'></i> Habilitar Todos".
+    																				"</button>".
+    												                            "</div>".
+    											                            "</div>".
+    										                            "</form>".
+
+    										                            "<form method='POST'>".
+    											                            "<input type='hidden' name='cedula' id='cedula' value='".$cedulaFuncionario."'>".
+    											                            "<div class='form-group'>".
+    											                                "<label class='col-md-3 control-label'>Formatos a Inhabilitar<br>(Quitarle Vista del Archivo) <i class='fa fa-list fa-lg'></i></label>".
+    											                                "<div class='col-md-5'>";
+    																			$inhabilitarBtnFormatos = 0;   
+    											                                if( pg_num_rows($recursoFormatoPosee) > 0 ){
+    																				$inhabilitarBtnFormatos++;
+    																	            echo "<select id='archivosQuePosee' name='archivosQuePosee' class='selectpicker' data-live-search='true' data-size='5' data-width='440' data-style='btn-success' data-dropup-auto='true'>";
+    																		 		while ($comad2=pg_fetch_array($recursoFormatoPosee)){
+    																					echo "<option value='".$comad2['0']."'>".substr($comad2['1'], 0, 78)."</option>'";
+    																				} 
+    											                                }else{
+    																			     $inhabilitarBtnFormatos--;
+    																	             echo "<select id='archivosQuePosee' name='archivosQuePosee' class='selectpicker' data-live-search='true' data-size='5' data-width='440' data-style='btn-danger' data-dropup-auto='true' disabled>".
+    																				      "<option value=''>No posee Archivos para Inhabilitar</option>'";
+    											                                }
+    																             echo "</select>".
+    												                            "</div>".
+    											                                "<div class='col-md-2'>".
+    																				"<button type='submit' name='accion' id='accion' value='inhabilitarArchivo' class='btn btn-default' ";if($inhabilitarBtnFormatos < 0) {echo "disabled";} echo ">".
+    																				  "<i class='fa fa-times-circle lg text-warning'></i> Inhabilitar Seleccionado".
+    																				"</button>".
+    												                            "</div>".
+    											                                "<div class='col-md-2'>".
+    																				"<button type='submit' name='accion' id='accion' value='inhabilitarTodos' class='btn btn-default' "; if($inhabilitarBtnFormatos < 0){ echo "disabled";}echo ">".
+    																				  "<i class='fa fa-bars lg text-danger'></i> Inhabilitar Todos".
+    																				"</button>".
+    												                            "</div>".
+    											                            "</div>".
+    											                            "<input type='hidden' name='tipoDoc' id='tipoDoc' value='FORMATOS INSTITUCIONALES'>".
+    										                            "</form>".
+    								                             "</div>".//FINAL DEL formInstitucuionales
+    /**
+																																													OPCIONES PARA ARCHIVOS VARIOS
+    **/
+    								                             "<div id='archivosVarios' class='hidden'>".
+    										                            "<form method='POST'>".
+    											                            "<input type='hidden' name='cedula' id='cedula' value='".$cedulaFuncionario."'>".
+    											                            "<div class='form-group'>".
+    											                                "<label class='col-md-3 control-label'>Archivos Varios para ser Habilitados<br>(Darle Vista del Archivo) <i class='fa fa-list-ol fa-lg'></i></label>".
+    											                                "<div class='col-md-5'>";
+    																			$inhabilitarBtnArchivosV = 0;
+    											                                if( (pg_num_rows($recursoArchivosVPosee)) != (pg_num_rows($recursoArchivosVTodos)) ){
+    																				$inhabilitarBtnArchivosV++;
+    																                echo "<select id='archivosTodos' name='archivosTodos' class='selectpicker' data-live-search='true' data-size='5' data-width='440' data-style='btn-success' data-dropup-auto='true'>";
+    																				while ($combo2=pg_fetch_array($recursoArchivosVTodos)){	            
+    																					$usua_intra="SELECT id_archivo FROM archivo_descarga where id_archivo = '".$combo2['0']."' and cedula = '".$cedulaFuncionario."'"; 
+    																					$clas_usua_intra=$classconec->consulta_lista($usua_intra);
+    																					$res_clas_usua_intra=pg_num_rows($clas_usua_intra);								
+    																					if ($res_clas_usua_intra == 0){		 
+    																						print '<option value="'.$combo2['0'].'">  '.substr($combo2['1'] , 0, 78).'</option>';
+    																					} 
+    																				}							
+    											                                }
+    											                                if( (pg_num_rows($recursoArchivosVPosee)) == (pg_num_rows($recursoArchivosVTodos)) ){
+    																				$inhabilitarBtnArchivosV--;
+    																                echo "<select id='archivosTodos' name='archivosTodos' class='selectpicker' data-live-search='true' data-size='5' data-width='440' data-style='btn-danger' data-dropup-auto='true' disabled>".
+    																				     "<option value=''>No posee Archivos para Habilitar</option>'";
+    											                                }
+    																             echo "</select>".
+    												                            "</div>".
+
+    											                                "<div class='col-md-2'>".
+    																				"<button type='submit' name='accion' id='accion' value='habilitarArchivo' class='btn btn-default' "; if($inhabilitarBtnArchivosV < 0){echo "disabled";} echo ">".
+    																				  "<i class='fa fa-check-circle lg text-success'></i> Habilitar Seleccionado".
+    																				"</button>".
+    												                            "</div>".
+    											                                "<div class='col-md-2'>".
+    																				"<button type='submit' name='accion' id='accion' value='habilitarTodosArchivosV' class='btn btn-default' "; if($inhabilitarBtnArchivosV < 0){ echo "disabled";}echo ">".
+    																				  "<i class='fa fa-bars lg text-primary'></i> Habilitar Todos".
+    																				"</button>".
+    												                            "</div>".
+    											                            "</div>".
+    										                            "</form>".
+
+    										                            "<form method='POST'>".
+    											                            "<input type='hidden' name='cedula' id='cedula' value='".$cedulaFuncionario."'>".
+    											                            "<div class='form-group'>".
+    											                                "<label class='col-md-3 control-label'>Archivos Varios a Inhabilitar<br>(Quitarle Vista del Archivo) <i class='fa fa-list fa-lg'></i></label>".
+    											                                "<div class='col-md-5'>";
+    																			$inhabilitarBtnArchivosV = 0;   
+    											                                if( pg_num_rows($recursoArchivosVPosee) > 0 ){
+    																				$inhabilitarBtnArchivosV++;
+    																	            echo "<select id='archivosQuePosee' name='archivosQuePosee' class='selectpicker' data-live-search='true' data-size='5' data-width='440' data-style='btn-success' data-dropup-auto='true'>";
+    																		 		while ($comad2=pg_fetch_array($recursoArchivosVPosee)){
+    																					echo "<option value='".$comad2['0']."'>".substr($comad2['1'], 0, 78)."</option>'";
+    																				} 
+    											                                }else{
+    																			     $inhabilitarBtnArchivosV--;
+    																	             echo "<select id='archivosQuePosee' name='archivosQuePosee' class='selectpicker' data-live-search='true' data-size='5' data-width='440' data-style='btn-danger' data-dropup-auto='true' disabled>".
+    																				      "<option value=''>No posee Archivos para Inhabilitar</option>'";
+    											                                }
+    																             echo "</select>".
+    												                            "</div>".
+    											                                "<div class='col-md-2'>".
+    																				"<button type='submit' name='accion' id='accion' value='inhabilitarArchivo' class='btn btn-default' ";if($inhabilitarBtnArchivosV < 0) {echo "disabled";} echo ">".
+    																				  "<i class='fa fa-times-circle lg text-warning'></i> Inhabilitar Seleccionado".
+    																				"</button>".
+    												                            "</div>".
+    											                                "<div class='col-md-2'>".
+    																				"<button type='submit' name='accion' id='accion' value='inhabilitarTodos' class='btn btn-default' "; if($inhabilitarBtnArchivosV < 0){ echo "disabled";}echo ">".
+    																				  "<i class='fa fa-bars lg text-danger'></i> Inhabilitar Todos".
+    																				"</button>".
+    												                            "</div>".
+    											                            "</div>".
+    											                            "<input type='hidden' name='tipoDoc' id='tipoDoc' value='ARCHIVOS VARIOS'>".
+    										                            "</form>".
+    								                             "</div>".//FINAL DEL archivosVarios
+    								                    "</div>".
+    							                    "</div>".
+    						                    "</div>";
+    											}
+    										}
+                                        }
+									?>									
+
+		<!--ELSE DEL if($num_row > 0)-->
+        <?php 
+			 } else {
+		?>
+
+		<div class="row">
+			<div class="col-md-12">
+				<br>
+				<div class="jumbotron alert-danger">
+					<div class="container">
+						<h1>No existe el registro</h1>
+						<p>Intente con otros datos</p>
+					</div>
+				</div>		
+			</div>
+		</div>
+        <?php 
+					}
+				}else{
+					echo "<div class='row'>".
+					"<div class='col-md-12'>".
+						"<br>".
+						"<div class='jumbotron alert-danger'>".
+							"<div class='container'>".
+								"<h1>Error ! Campos vacios</h1>".
+								"<p>Busque por cedula, nombre o apellido</p>".
+							"</div>".
+						"</div>".		
+						"</div>".
+					"</div>";	 	
+				}
+		}
+		?>
+							        </tbody>
+							    </table>
+							</div>
+						</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+// filepath: c:\wamp64\www\intranet\body\funcionarios.php
+function toggleClave() {
+    var input = document.getElementById('claveInput');
+    var icon = document.getElementById('ojoClave');
+    if (input.type === "password") {
+        input.type = "text";
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+    } else {
+        input.type = "password";
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const btnEditar = document.getElementById('btnEditarUsuario');
+    const usuarioInput = document.getElementById('usuarioInput');
+    const claveInput = document.getElementById('claveInput');
+    let modoEdicion = false;
+
+    btnEditar.addEventListener('click', function(e) {
+        e.preventDefault();
+        if (!modoEdicion) {
+            if (confirm('¿Desea editar los datos del usuario?')) {
+                usuarioInput.removeAttribute('readonly');
+                claveInput.removeAttribute('readonly');
+                usuarioInput.focus();
+                btnEditar.innerHTML = '<i class="fa fa-save"></i> ';
+                modoEdicion = true;
+            }
+        } else {
+            // Guardar cambios por AJAX
+            const usuario = usuarioInput.value;
+            const clave = claveInput.value;
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', 'actualizar-usuario.php', true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+            xhr.onload = function() {
+                if (xhr.status === 200 && xhr.responseText.trim() === 'OK') {
+                    alert('Usuario y clave actualizados correctamente');
+                    usuarioInput.setAttribute('readonly', true);
+                    claveInput.setAttribute('readonly', true);
+                    btnEditar.innerHTML = '<i class="fa fa-pencil"></i>';
+                    modoEdicion = false;
+                } else {
+                    alert('Error al actualizar: ' + xhr.responseText);
+                }
+            };
+			const cedula = document.getElementById('cedulaInput').value;
+			xhr.send('usuario=' + encodeURIComponent(usuario) + '&clave=' + encodeURIComponent(clave) + '&cedula=' + encodeURIComponent(cedula));
+        }
+    });
+});
+
+
+</script>
+
+</div>
+
+<?php
+  //footer
+  include_once('../footer/footer.php');
+?>

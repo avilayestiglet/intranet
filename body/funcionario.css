@@ -1,0 +1,293 @@
+  body {
+    padding-bottom: 80px; /* espacio para que el footer fijo no tape contenido */
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 60px; /* ajusta según la altura real de tu footer */
+    background-color: #0e2d5c; /* mismo color que tu footer */
+    color: white;
+    z-index: 1000;
+  }
+
+ /* --------------------------------------------------------------------------------------- */
+	                /* TABLA DEL USUARIO CON USUARIO,CLAVE Y FOTO  */
+/* --------------------------------------------------------------------------------------- */
+
+#tabla_general {
+  width: 70%; /* Ocupa todo el ancho del contenedor */
+  border-collapse: collapse; /* Para que no haya espacios entre bordes */
+  font-size: 13px; /* Ajusta el tamaño de la fuente */
+}
+
+#tabla_general th, #tabla_general td {
+  padding: 8px 12px; /* Espaciado interno para celdas */
+  border: 1px solid #ddd; /* Bordes de las celdas */
+  text-align: left;
+  white-space: nowrap; /* Para evitar que el texto se divida en varias líneas */
+}
+
+#tabla_general th {
+  background-color: #f2f2f2;
+}
+
+																																	
+
+#tabla_general {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  transform: translateX(60px); /* mueve la tabla 50px hacia la derecha */
+  
+}
+
+/* --------------------------------------------------------------------------------------- */
+	/* Barra de botones tipo menú horizontal de la tabla de datos personales */
+/* --------------------------------------------------------------------------------------- */
+.barra-botones {
+    display: flex;
+    justify-content: center;
+    margin: 40px 0 0 0;
+    background: #17223b;
+    border-radius: 6px;
+    overflow: hidden;
+    width: fit-content;
+    min-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+.barra-botones form,
+.barra-botones a {
+    margin: 0;
+    padding: 0;
+}
+.barra-botones button,
+.barra-botones a {
+    background: #17223b;
+    color: #fff;
+    border: none;
+    border-right: 1px solid #2c3550;
+    width: 180px;
+    height: 60px;
+    font-size: 1.15em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+.barra-botones button:last-child,
+.barra-botones a:last-child {
+    border-right: none;
+}
+.barra-botones button:hover,
+.barra-botones a:hover {
+    background: #22305a;
+    color: #fff;
+    text-decoration: none;
+}
+.barra-botones i {
+    font-size: 1.3em;
+}			
+
+
+
+/* --------------------------------------------------------------------------------------- */
+	                           /* TABLA DE LA DATOS PERSONALES */
+/* --------------------------------------------------------------------------------------- */
+						
+/* Tabla de datos personales */
+.tabla-datos-personales {
+    width: 100%;
+    max-width: 900px; /* Limita el ancho máximo */
+    margin-left: auto;
+    margin-right: auto;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    margin-bottom: 30px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+.tabla-datos-personales th {
+    background: #22305A;
+    color: #fff;
+    font-weight: bold;
+    text-align: left;
+    padding: 6px 14px; /* Menos alto */
+    font-size: 1.05em;
+}
+.tabla-datos-personales td {
+    padding: 6px 14px; /* Menos alto */
+    border-bottom: 1px solid #e3e3e3;
+    font-size: 0.98em;
+    color: #222;
+    background: #fff;
+}
+.tabla-datos-personales tr:last-child td {
+    border-bottom: none;
+}
+
+.panel-title.titulo-datos-personales {
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin: 0 auto;
+    font-size: 1.5em;
+    position: relative;
+}
+.encabezado-datos-personales {
+    width: 100%;
+    margin: 0 auto;
+}
+
+ /* --------------------------------------------------------------------------------------- */
+					 /* CSS DEL CUADRO DE ACCESO AL SISTEMA */
+/* --------------------------------------------------------------------------------------- *
+
+/* Panel de acceso a sistemas internos */
+.panel-acceso-sistemas {
+    background: #f5f6fa;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    padding: 30px 30px 20px 30px;
+    margin-bottom: 30px;
+    margin-top: 20px;
+}
+
+.barra-superior-acceso {
+    background: #17223b;
+    color: #fff;
+    border-radius: 8px 8px 0 0;
+    padding: 16px 24px;
+    font-size: 1.25em;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.barra-superior-acceso .titulo {
+    font-size: 1.15em;
+    font-weight: bold;
+}
+
+.barra-superior-acceso .opciones {
+    font-size: 1em;
+    font-weight: 400;
+}
+
+.barra-superior-acceso .iconos {
+    display: flex;
+    gap: 18px;
+}
+
+.barra-superior-acceso .iconos i {
+    font-size: 1.5em;
+    color: #f7c325;
+}
+
+.pasos-acceso {
+    background: #fff;
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.03);
+}
+
+.pasos-acceso .paso {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.1em;
+    color: #22305A;
+    font-weight: 500;
+}
+
+.pasos-acceso .paso .badge {
+    background: #f7c325;
+    color: #222;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1em;
+}
+
+.botones-acceso {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.botones-acceso .btn {
+    background: #17223b;
+    color: #fff;
+    border-radius: 8px;
+    font-size: 1.1em;
+    padding: 6px 22px;
+    border: none;
+    transition: background 0.2s;
+}
+
+.botones-acceso .btn:hover {
+    background: #22305A;
+    color: #fff;
+}
+
+.sistemas-internos-opciones {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    gap: 10px;
+}
+
+.sistemas-internos-opciones .opcion {
+    flex: 1;
+    text-align: center;
+    font-weight: bold;
+    color: #22305A;
+    font-size: 1.1em;
+}
+
+.sistemas-internos-opciones .radios {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+}
+
+.sistemas-internos-opciones input[type="radio"] {
+    accent-color: #f7c325;
+    width: 22px;
+    height: 22px;
+}
+
+.sistemas-internos-opciones input[type="radio"]:checked {
+    accent-color: #e74c3c;
+}
+
+.sistemas-internos-opciones label {
+    margin-left: 6px;
+    font-weight: 400;
+    font-size: 1em;
+}
+
+

@@ -1,0 +1,136 @@
+<!DOCTYPE HTML>
+<html>
+   
+<head>
+ <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+ <!--<meta http-equiv="content-Type" content="text/html;charset=iso-8859-1"> -->
+  <meta name="robots" content="index, follow" />
+  <meta name="keywords" content="IABIM, Instituto Autonomo de Bibliotecas e Informacion de Miranda"/>
+  <meta name="description" content="Gobierno Electrónico en la Administración Pública." />
+    <title> Bibliored </title>
+<!-- 1 
+<script type="text/javascript" src="http://w.sharethis.com/button/buttons.js"></script>
+<script type="text/javascript">stLight.options({publisher: "ur-43b27f3-6592-5a66-b484-d0c0cb161c7a"}); </script>
+ 1 -->
+
+
+
+<script type="text/javascript" src="js/jquery-1.7.1.min.js"></script>
+<script type="text/javascript" src="js/turn.min.js"></script>
+<script type="text/javascript" src="js/tinybox.js"></script>
+<link rel="stylesheet" href="css/style.css"/>
+
+</head>
+<body id="body">
+<div id="container">
+    <div style="margin:0 auto; width:1240px" id="main">
+        <div id="title"></div>
+        <div id="book">
+            <div style="float:left; width:40px; height:752px">
+                <!--<div style="float:left; width:40px; height:752px">
+                <a href="#" onClick="$('#magazine').turn('previous');"><div id="sideBtnIcon" style="border-bottom-left-radius:5px; border-top-left-radius:5px;"><img src="images/left.png"/></div></a></div>-->
+
+                <!-- Un elemento de bloque no puede ir dentro de un elemento de linea W3C-->
+                <div id="sideBtnIcon1" style="border-bottom-left-radius:5px; border-top-left-radius:5px;"> <a href="#" onClick="$('#magazine').turn('previous');"><img alt="Página Anterior" src="images/left.png"/></a>
+                </div>
+        	</div>
+            <div id="magazine">
+                <div id="P1" style="background-image:url(pages/diag-principal01.png);"></div>
+                <div id="P2" style="background-image:url(pages/diag-principal02.png);"></div>
+                <div id="P3" style="background-image:url(pages/diag-principal03.png);"></div>
+                <div id="P4" style="background-image:url(pages/diag-principal04.png);"></div>
+                <div id="P5" style="background-image:url(pages/diag-principal05.png);"></div>
+                <div id="P6" style="background-image:url(pages/diag-principal06.png);"></div>
+                <div id="P7" style="background-image:url(pages/diag-principal07.png);"></div>
+                <div id="P8" style="background-image:url(pages/diag-principal08.png);"></div>
+                <div id="P9" style="background-image:url(pages/diag-principal09.png);"></div>
+                <div id="P10" style="background-image:url(pages/diag-principal10.png);"></div>
+                
+        	   </div>
+            <div style="float:left; width:40px; height:752px">
+                <div id="sideBtnIcon2" style="border-bottom-right-radius:5px; border-top-right-radius:5px;"><a href="#" onClick="$('#magazine').turn('next');"><img alt="Página Siguiente" src="images/right.png"/></a>
+                </div>
+            </div>
+        </div>
+        <div style="width:1200px; background-color:#d8efc0">
+    		<div>
+                <div id="fsbutton">
+                    <div style="float:left; width:40px">
+                        <a href="javascript:void(0);" id="fullscreen" onMouseOver="msg('Pantalla completa')" onMouseOut="msg('')"><img alt="Pantalla Completa" style="margin-top:10px;" src="images/fullscreen.png" /></a>
+                    </div>  
+                </div>
+                <div id="sfsbutton">
+                    <div style="float:left; width:40px">
+                        <a href="javascript:void(0);" id="close" onMouseOver="msg('Cerrar')" onMouseOut="msg('')"><img alt="Cerrar" style="margin-top:10px;" src="images/closeFS.png" /></a>
+                    </div>
+             	<div style="float:left; margin-top:20px">
+                        <a href="javascript:void(0);" id="close1"></a>
+                </div>
+          	</div>
+    	</div>
+        <div>
+     		<div style="float:left; width:40px; padding-left:5px">
+            	<a href="javascript:void(0);" onClick="downloadPDF()"  onmouseover="msg('Descargar')" onMouseOut="msg('')"><img alt="Descargar" style="margin-top:10px;" src="images/download.png" /></a>
+            </div>
+            <div>
+                <div style="float:left; width:40px; padding-left:5px">
+                      <a href="javascript:void(0);" onClick="TINY.box.show({iframe:'formulario.php',boxid:'frameless',width:390,height:450,fixed:false,maskopacity:40})" onMouseOver="msg('Compartir')" onMouseOut="msg('')"></a>
+                        <!--<a href="javascript:void(0);"  onclick= "Popup=window.open('formulario.html','Popup','toolbar=yes, location=yes,status=no,menubar=no,scrollbars=no,resizable=no, width=520,height=400,left=430,top=23'); return false;" onmouseover="msg('Compartir')" onmouseout="msg('')"><img alt="Compartir" style="margin-top:10px;" src="images/share.png" /></a>   -->
+                </div>
+                </div>
+<!-- 
+<div style="float:left; width:40px; padding-left:5px; margin-top:10px;" > <span class='st_identi_large' displayText='identi.ca'></span> </div>
+<div style="float:left; width:40px; padding-left:5px; margin-top:10px;" ><span class='st_facebook_large' displayText='Facebook'></span></div>
+<div style="float:left; width:40px; padding-left:5px; margin-top:10px;" ><span class='st_twitter_large' displayText='Tweet'></span>
+</div>
+-->
+            <div id="pag">
+                <div id="controls" onMouseOver="msg('P&aacute;ginas')" onMouseOut="msg('')"><label for="page-number">P&aacute;gina:</label> <input type="text" size="3" id="page-number" onKeyPress="return soloNumeros(event);"/> de <span id="number-pages"></span></div>
+            </div>
+            <div>
+                <div style="float:left; width:40px; padding-left:10px" id="playB">
+                    <a href="javascript:void(0);" onClick="playB()" onMouseOver="msg('Retroceder')" onMouseOut="msg('')"><img alt="Retroceder" style="margin-top:10px;" src="images/rw.png" /></a>
+                </div>
+            </div>
+            <div>
+                <div style="float:left; width:40px; padding-left:5px" id="playP">
+                    <a href="javascript:void(0);" onClick="playP()" onMouseOver="msg('Reproducir')" onMouseOut="msg('')"><img alt="Reproducir" style="margin-top:10px;" src="images/play.png" /></a>
+                </div>
+            </div>
+            <div>
+                <div style="float:left; width:40px; padding-left:5px" id="pauseB">
+                    <a href="javascript:void(0);" onClick="pauseP()" onMouseOver="msg('Pausar')" onMouseOut="msg('')"><img alt="Pausar" style="margin-top:10px;" src="images/pause.png" /></a>
+                   
+                </div>
+
+                </div>
+            </div>
+            <div style="width:1024px; float:left" id="msg"></div>
+ 		</div>
+    </div>
+</div>
+
+<!-- Validador css
+<p>
+<a href="http://jigsaw.w3.org/css-validator/check/referer">
+    <img style="border:0;width:88px;height:31px"
+        src="http://jigsaw.w3.org/css-validator/images/vcss-blue"
+        alt="¡CSS Válido!" />
+</a>
+</p>
+-->
+
+ <!-- Validador XHTML 
+  <p>
+    <a href="http://validator.w3.org/check?uri=referer"><img
+      src="http://www.w3.org/Icons/valid-xhtml10" alt="Valid XHTML 1.0 Transitional" height="31" width="88" /></a>
+  </p>
+       -->
+       
+
+<script type="text/javascript" src="js/script.js"></script>
+<script type="text/javascript" src="js/jsvalidarnum.js"></script>
+<script type="text/javascript" src="js/jsvalidar.js"></script>
+
+</body>
+</html>
